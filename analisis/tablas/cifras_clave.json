@@ -1,0 +1,648 @@
+{
+ "registros": 3482,
+ "con_muertes": 1348,
+ "por_nivel": {
+  "Resto del mundo": 3382,
+  "México (total)": 100,
+  "Oaxaca": 26
+ },
+ "mexico_otros": 74,
+ "pct_con_muertes": {
+  "Resto del mundo": 38.6,
+  "México (total)": 42.0,
+  "Oaxaca": 53.8
+ },
+ "faltantes_pct": {
+  "profundidad_km": 13.3,
+  "magnitud": 0.0,
+  "intensidad": 59.1,
+  "muertes": 61.3
+ },
+ "spearman": [
+  {
+   "nivel": "Resto del mundo",
+   "variable": "Magnitud",
+   "n": 1306,
+   "rho": 0.3776104750332945,
+   "p": 1.6004292967916393e-45,
+   "ic95_inf": 0.32881311965398663,
+   "ic95_sup": 0.4241567160976896,
+   "significativo": true
+  },
+  {
+   "nivel": "Resto del mundo",
+   "variable": "Profundidad",
+   "n": 1183,
+   "rho": -0.01680441082707382,
+   "p": 0.5636601227444203,
+   "ic95_inf": -0.07285458391149716,
+   "ic95_sup": 0.037070827802806454,
+   "significativo": false
+  },
+  {
+   "nivel": "México (total)",
+   "variable": "Magnitud",
+   "n": 42,
+   "rho": 0.6093620014037862,
+   "p": 1.8441837226717718e-05,
+   "ic95_inf": 0.3489215617289012,
+   "ic95_sup": 0.800779097272348,
+   "significativo": true
+  },
+  {
+   "nivel": "México (total)",
+   "variable": "Profundidad",
+   "n": 38,
+   "rho": 0.14796958046555558,
+   "p": 0.375310506350109,
+   "ic95_inf": -0.18925014712006732,
+   "ic95_sup": 0.4555577074628031,
+   "significativo": false
+  },
+  {
+   "nivel": "Oaxaca",
+   "variable": "Magnitud",
+   "n": 14,
+   "rho": 0.12846265591317635,
+   "p": 0.6616251121628673,
+   "ic95_inf": -0.5359784631640608,
+   "ic95_sup": 0.6562126112834128,
+   "significativo": false
+  },
+  {
+   "nivel": "Oaxaca",
+   "variable": "Profundidad",
+   "n": 14,
+   "rho": 0.3322334243638211,
+   "p": 0.24582579787487763,
+   "ic95_inf": -0.33519609664773553,
+   "ic95_sup": 0.8458137100994243,
+   "significativo": false
+  }
+ ],
+ "medianas": [
+  {
+   "nivel": "Resto del mundo",
+   "categoria": "< 6.0",
+   "n": 441,
+   "mediana": 3.0,
+   "q1": 1.0,
+   "q3": 12.0
+  },
+  {
+   "nivel": "Resto del mundo",
+   "categoria": "6.0 a 6.9",
+   "n": 498,
+   "mediana": 11.0,
+   "q1": 2.0,
+   "q3": 87.5
+  },
+  {
+   "nivel": "Resto del mundo",
+   "categoria": "7.0 a 7.9",
+   "n": 306,
+   "mediana": 25.0,
+   "q1": 3.0,
+   "q3": 423.25
+  },
+  {
+   "nivel": "Resto del mundo",
+   "categoria": "≥ 8.0",
+   "n": 61,
+   "mediana": 103.0,
+   "q1": 11.0,
+   "q3": 1223.0
+  },
+  {
+   "nivel": "México (total)",
+   "categoria": "< 6.0",
+   "n": 0,
+   "mediana": null,
+   "q1": null,
+   "q3": null
+  },
+  {
+   "nivel": "México (total)",
+   "categoria": "6.0 a 6.9",
+   "n": 12,
+   "mediana": 2.5,
+   "q1": 1.0,
+   "q3": 4.25
+  },
+  {
+   "nivel": "México (total)",
+   "categoria": "7.0 a 7.9",
+   "n": 25,
+   "mediana": 9.0,
+   "q1": 3.0,
+   "q3": 35.0
+  },
+  {
+   "nivel": "México (total)",
+   "categoria": "≥ 8.0",
+   "n": 5,
+   "mediana": 98.0,
+   "q1": 50.0,
+   "q3": 400.0
+  },
+  {
+   "nivel": "Oaxaca",
+   "categoria": "< 6.0",
+   "n": 0,
+   "mediana": null,
+   "q1": null,
+   "q3": null
+  },
+  {
+   "nivel": "Oaxaca",
+   "categoria": "6.0 a 6.9",
+   "n": 3,
+   "mediana": 5.0,
+   "q1": 3.0,
+   "q3": 152.5
+  },
+  {
+   "nivel": "Oaxaca",
+   "categoria": "7.0 a 7.9",
+   "n": 10,
+   "mediana": 9.0,
+   "q1": 4.5,
+   "q3": 13.0
+  },
+  {
+   "nivel": "Oaxaca",
+   "categoria": "≥ 8.0",
+   "n": 1,
+   "mediana": 98.0,
+   "q1": 98.0,
+   "q3": 98.0
+  }
+ ],
+ "kruskal": [
+  {
+   "nivel": "Resto del mundo",
+   "categorias": "< 6.0, 6.0 a 6.9, 7.0 a 7.9, ≥ 8.0",
+   "n": 1306,
+   "H": 167.43588228513278,
+   "gl": 3.0,
+   "p": 4.5519282064821555e-36,
+   "epsilon2": 0.1283033580728987,
+   "nota": "significativa"
+  },
+  {
+   "nivel": "México (total)",
+   "categorias": "6.0 a 6.9, 7.0 a 7.9, ≥ 8.0",
+   "n": 42,
+   "H": 11.031012098966839,
+   "gl": 2.0,
+   "p": 0.004023890535414855,
+   "epsilon2": 0.26904907558455704,
+   "nota": "significativa"
+  },
+  {
+   "nivel": "Oaxaca",
+   "categorias": "7.0 a 7.9",
+   "n": 10,
+   "H": null,
+   "gl": null,
+   "p": null,
+   "epsilon2": null,
+   "nota": "n insuficiente: solo 1 categoría con n ≥ 5"
+  }
+ ],
+ "dunn": [
+  {
+   "nivel": "Resto del mundo",
+   "comparacion": "< 6.0 vs 6.0 a 6.9",
+   "p_bonferroni": 1.2935517394076538e-16,
+   "significativo": true
+  },
+  {
+   "nivel": "Resto del mundo",
+   "comparacion": "< 6.0 vs 7.0 a 7.9",
+   "p_bonferroni": 4.445389592546942e-27,
+   "significativo": true
+  },
+  {
+   "nivel": "Resto del mundo",
+   "comparacion": "< 6.0 vs ≥ 8.0",
+   "p_bonferroni": 4.2960536506478835e-17,
+   "significativo": true
+  },
+  {
+   "nivel": "Resto del mundo",
+   "comparacion": "6.0 a 6.9 vs 7.0 a 7.9",
+   "p_bonferroni": 0.0021615341861403806,
+   "significativo": true
+  },
+  {
+   "nivel": "Resto del mundo",
+   "comparacion": "6.0 a 6.9 vs ≥ 8.0",
+   "p_bonferroni": 2.7528318013784236e-05,
+   "significativo": true
+  },
+  {
+   "nivel": "Resto del mundo",
+   "comparacion": "7.0 a 7.9 vs ≥ 8.0",
+   "p_bonferroni": 0.05835308228073631,
+   "significativo": false
+  },
+  {
+   "nivel": "México (total)",
+   "comparacion": "6.0 a 6.9 vs 7.0 a 7.9",
+   "p_bonferroni": 0.1276971152809214,
+   "significativo": false
+  },
+  {
+   "nivel": "México (total)",
+   "comparacion": "6.0 a 6.9 vs ≥ 8.0",
+   "p_bonferroni": 0.0033599378314270803,
+   "significativo": true
+  },
+  {
+   "nivel": "México (total)",
+   "comparacion": "7.0 a 7.9 vs ≥ 8.0",
+   "p_bonferroni": 0.11073787363240051,
+   "significativo": false
+  }
+ ],
+ "kruskal_niveles": [
+  {
+   "comparacion": "Todas las magnitudes",
+   "n_Resto del mundo": 1306,
+   "n_México (otros estados)": 28,
+   "n_Oaxaca": 14,
+   "mediana_Resto del mundo": 8.0,
+   "mediana_México (otros estados)": 4.0,
+   "mediana_Oaxaca": 9.0,
+   "H": 0.2309684600441204,
+   "p": 0.8909346221456315,
+   "epsilon2": 0.00017146878993624378
+  },
+  {
+   "comparacion": "Solo 7.0 a 7.9",
+   "n_Resto del mundo": 306,
+   "n_México (otros estados)": 15,
+   "n_Oaxaca": 10,
+   "mediana_Resto del mundo": 25.0,
+   "mediana_México (otros estados)": 5.0,
+   "mediana_Oaxaca": 9.0,
+   "H": 3.920763040988337,
+   "p": 0.14080469079691085,
+   "epsilon2": 0.011881100124207082
+  }
+ ],
+ "sensibilidad": [
+  {
+   "escenario": "Base final",
+   "nivel": "Resto del mundo",
+   "n": 1306,
+   "rho": 0.3776104750332945,
+   "p": 1.6004292967916393e-45
+  },
+  {
+   "escenario": "Base final",
+   "nivel": "México (total)",
+   "n": 42,
+   "rho": 0.6093620014037862,
+   "p": 1.8441837226717718e-05
+  },
+  {
+   "escenario": "Base final",
+   "nivel": "Oaxaca",
+   "n": 14,
+   "rho": 0.12846265591317635,
+   "p": 0.6616251121628673
+  },
+  {
+   "escenario": "Con el registro del Chichón",
+   "nivel": "México (total)",
+   "n": 43,
+   "rho": 0.5050661019919744,
+   "p": 0.0005519170967175359
+  },
+  {
+   "escenario": "Desde 1960",
+   "nivel": "Resto del mundo",
+   "n": 1008,
+   "rho": 0.35274482496983656,
+   "p": 6.647714451824559e-31
+  },
+  {
+   "escenario": "Desde 1960",
+   "nivel": "México (total)",
+   "n": 32,
+   "rho": 0.5529069143534849,
+   "p": 0.0010313372631854088
+  },
+  {
+   "escenario": "Desde 1960",
+   "nivel": "Oaxaca",
+   "n": 13,
+   "rho": 0.2091444839448563,
+   "p": 0.49287428249695747
+  },
+  {
+   "escenario": "Sin México 1985",
+   "nivel": "México (total)",
+   "n": 41,
+   "rho": 0.5842464747875868,
+   "p": 6.0580268804902964e-05
+  }
+ ],
+ "casos": [
+  {
+   "anio": 1985,
+   "magnitud": 7.6,
+   "profundidad_km": 31.0,
+   "intensidad": 6.0,
+   "muertes": null,
+   "nivel": "México (otros estados)",
+   "ubicacion": "MEXICO: SW COAST: MEXICO CITY"
+  },
+  {
+   "anio": 1985,
+   "magnitud": 8.1,
+   "profundidad_km": 28.0,
+   "intensidad": 9.0,
+   "muertes": 9500.0,
+   "nivel": "México (otros estados)",
+   "ubicacion": "MEXICO: MICHOACAN: MEXICO CITY"
+  },
+  {
+   "anio": 2017,
+   "magnitud": 6.1,
+   "profundidad_km": 10.0,
+   "intensidad": null,
+   "muertes": 5.0,
+   "nivel": "Oaxaca",
+   "ubicacion": "MEXICO: OAXACA"
+  },
+  {
+   "anio": 2017,
+   "magnitud": 7.1,
+   "profundidad_km": 39.0,
+   "intensidad": 9.0,
+   "muertes": 369.0,
+   "nivel": "México (otros estados)",
+   "ubicacion": "MEXICO: MEXICO CITY, MORELOS, PUEBLA"
+  },
+  {
+   "anio": 2017,
+   "magnitud": 8.2,
+   "profundidad_km": 46.0,
+   "intensidad": 9.0,
+   "muertes": 98.0,
+   "nivel": "Oaxaca",
+   "ubicacion": "MEXICO: OAXACA, CHIAPAS, TABASCO; GUATEMALA"
+  }
+ ],
+ "top5": [
+  {
+   "mexico": "Resto del mundo",
+   "anio": 2010,
+   "magnitud": 7.0,
+   "profundidad_km": 13.0,
+   "muertes": 316000.0,
+   "ubicacion": "HAITI: PORT-AU-PRINCE"
+  },
+  {
+   "mexico": "Resto del mundo",
+   "anio": 1976,
+   "magnitud": 7.5,
+   "profundidad_km": 23.0,
+   "muertes": 242769.0,
+   "ubicacion": "CHINA: NE: TANGSHAN"
+  },
+  {
+   "mexico": "Resto del mundo",
+   "anio": 2004,
+   "magnitud": 9.1,
+   "profundidad_km": 30.0,
+   "muertes": 227899.0,
+   "ubicacion": "INDONESIA: SUMATRA: ACEH: OFF WEST COAST"
+  },
+  {
+   "mexico": "Resto del mundo",
+   "anio": 1920,
+   "magnitud": 8.3,
+   "profundidad_km": 25.0,
+   "muertes": 200000.0,
+   "ubicacion": "CHINA: GANSU PROVINCE, SHANXI PROVINCE"
+  },
+  {
+   "mexico": "Resto del mundo",
+   "anio": 1923,
+   "magnitud": 7.9,
+   "profundidad_km": 35.0,
+   "muertes": 142807.0,
+   "ubicacion": "JAPAN: TOKYO, YOKOHAMA"
+  },
+  {
+   "mexico": "México",
+   "anio": 1985,
+   "magnitud": 8.1,
+   "profundidad_km": 28.0,
+   "muertes": 9500.0,
+   "ubicacion": "MEXICO: MICHOACAN: MEXICO CITY"
+  },
+  {
+   "mexico": "México",
+   "anio": 1920,
+   "magnitud": 7.8,
+   "profundidad_km": null,
+   "muertes": 648.0,
+   "ubicacion": "MEXICO: VERACRUZ: COZAUTLAN, PUEBLA: PATLANALA"
+  },
+  {
+   "mexico": "México",
+   "anio": 1932,
+   "magnitud": 8.1,
+   "profundidad_km": 35.0,
+   "muertes": 400.0,
+   "ubicacion": "MEXICO: NEAR COAST OF JALISCO"
+  },
+  {
+   "mexico": "México",
+   "anio": 2017,
+   "magnitud": 7.1,
+   "profundidad_km": 39.0,
+   "muertes": 369.0,
+   "ubicacion": "MEXICO: MEXICO CITY, MORELOS, PUEBLA"
+  },
+  {
+   "mexico": "México",
+   "anio": 1980,
+   "magnitud": 6.4,
+   "profundidad_km": 72.0,
+   "muertes": 300.0,
+   "ubicacion": "MEXICO: S, HUAJAPAN DE LEON, OAXACA"
+  }
+ ],
+ "descriptivos": [
+  {
+   "nivel": "Resto del mundo",
+   "variable": "Magnitud",
+   "n": 3382,
+   "media": 6.343554109994087,
+   "mediana": 6.4,
+   "de": 1.0505634999537345,
+   "q1": 5.6,
+   "q3": 7.2,
+   "min": 1.6,
+   "max": 9.5
+  },
+  {
+   "nivel": "Resto del mundo",
+   "variable": "Profundidad (km)",
+   "n": 2934,
+   "media": 40.56646216768916,
+   "mediana": 24.0,
+   "de": 71.79320356199653,
+   "q1": 10.0,
+   "q3": 36.75,
+   "min": 0.0,
+   "max": 675.0
+  },
+  {
+   "nivel": "Resto del mundo",
+   "variable": "Intensidad (MMI)",
+   "n": 1388,
+   "media": 7.51657060518732,
+   "mediana": 8.0,
+   "de": 1.8005484376539047,
+   "q1": 6.0,
+   "q3": 9.0,
+   "min": 2.0,
+   "max": 12.0
+  },
+  {
+   "nivel": "Resto del mundo",
+   "variable": "Muertes",
+   "n": 1306,
+   "media": 1833.614854517611,
+   "mediana": 8.0,
+   "de": 15645.548167449373,
+   "q1": 2.0,
+   "q3": 68.75,
+   "min": 1.0,
+   "max": 316000.0
+  },
+  {
+   "nivel": "México (total)",
+   "variable": "Magnitud",
+   "n": 100,
+   "media": 7.075,
+   "mediana": 7.2,
+   "de": 0.7575045421072611,
+   "q1": 6.475,
+   "q3": 7.7,
+   "min": 4.7,
+   "max": 8.3
+  },
+  {
+   "nivel": "México (total)",
+   "variable": "Profundidad (km)",
+   "n": 86,
+   "media": 45.348837209302324,
+   "mediana": 35.5,
+   "de": 30.249848785955727,
+   "q1": 23.25,
+   "q3": 60.0,
+   "min": 3.0,
+   "max": 150.0
+  },
+  {
+   "nivel": "México (total)",
+   "variable": "Intensidad (MMI)",
+   "n": 35,
+   "media": 7.257142857142857,
+   "mediana": 7.0,
+   "de": 1.8525476439512272,
+   "q1": 6.0,
+   "q3": 9.0,
+   "min": 4.0,
+   "max": 11.0
+  },
+  {
+   "nivel": "México (total)",
+   "variable": "Muertes",
+   "n": 42,
+   "media": 281.5238095238095,
+   "mediana": 5.5,
+   "de": 1463.0261027979168,
+   "q1": 2.25,
+   "q3": 42.5,
+   "min": 1.0,
+   "max": 9500.0
+  },
+  {
+   "nivel": "Oaxaca",
+   "variable": "Magnitud",
+   "n": 26,
+   "media": 7.226923076923077,
+   "mediana": 7.4,
+   "de": 0.5983695796463536,
+   "q1": 6.825,
+   "q3": 7.7,
+   "min": 6.1,
+   "max": 8.2
+  },
+  {
+   "nivel": "Oaxaca",
+   "variable": "Profundidad (km)",
+   "n": 24,
+   "media": 47.958333333333336,
+   "mediana": 41.0,
+   "de": 27.00318687579811,
+   "q1": 27.5,
+   "q3": 60.25,
+   "min": 10.0,
+   "max": 107.0
+  },
+  {
+   "nivel": "Oaxaca",
+   "variable": "Intensidad (MMI)",
+   "n": 10,
+   "media": 7.8,
+   "mediana": 8.0,
+   "de": 1.5491933384829668,
+   "q1": 7.0,
+   "q3": 9.0,
+   "min": 5.0,
+   "max": 10.0
+  },
+  {
+   "nivel": "Oaxaca",
+   "variable": "Muertes",
+   "n": 14,
+   "media": 36.857142857142854,
+   "mediana": 9.0,
+   "de": 79.78804339079802,
+   "q1": 4.25,
+   "q3": 18.5,
+   "min": 1.0,
+   "max": 300.0
+  }
+ ],
+ "frecuencias": {
+  "Resto del mundo": {
+   "< 6.0": 1220,
+   "6.0 a 6.9": 1064,
+   "7.0 a 7.9": 976,
+   "≥ 8.0": 122
+  },
+  "México (total)": {
+   "< 6.0": 8,
+   "6.0 a 6.9": 29,
+   "7.0 a 7.9": 57,
+   "≥ 8.0": 6
+  },
+  "Oaxaca": {
+   "< 6.0": 0,
+   "6.0 a 6.9": 8,
+   "7.0 a 7.9": 17,
+   "≥ 8.0": 1
+  }
+ }
+}

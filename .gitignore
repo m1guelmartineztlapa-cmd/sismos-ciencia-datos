@@ -1,0 +1,15 @@
+# Material interno: no se publica
+plan/
+respaldo/
+entregables/Guia_Exposicion_Equipo5.docx
+
+# De insumos/ solo se publica la base de datos
+insumos/*
+!insumos/Earthquake.csv
+
+# Archivos temporales
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+~$*
+analisis/scripts/construir_guia.py

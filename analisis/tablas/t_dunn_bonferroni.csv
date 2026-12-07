@@ -1,0 +1,10 @@
+nivel,comparacion,p_bonferroni,significativo
+Resto del mundo,< 6.0 vs 6.0 a 6.9,1.2935517394076538e-16,True
+Resto del mundo,< 6.0 vs 7.0 a 7.9,4.445389592546942e-27,True
+Resto del mundo,< 6.0 vs ≥ 8.0,4.2960536506478835e-17,True
+Resto del mundo,6.0 a 6.9 vs 7.0 a 7.9,0.0021615341861403806,True
+Resto del mundo,6.0 a 6.9 vs ≥ 8.0,2.7528318013784236e-05,True
+Resto del mundo,7.0 a 7.9 vs ≥ 8.0,0.05835308228073631,False
+México (total),6.0 a 6.9 vs 7.0 a 7.9,0.1276971152809214,False
+México (total),6.0 a 6.9 vs ≥ 8.0,0.0033599378314270803,True
+México (total),7.0 a 7.9 vs ≥ 8.0,0.11073787363240051,False
