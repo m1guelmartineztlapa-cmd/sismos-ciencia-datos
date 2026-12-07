@@ -291,7 +291,7 @@ resultado(13, "Objetivo 4: las muertes suben por categoría", "fig07_medianas_ca
            (f"mundo {fp(kR.p)} · México {fp(kM.p)} · Oaxaca sin n suficiente", {})],
           f"Cuarto objetivo: muertes por categoría de magnitud. Las medianas suben en los tres niveles. En el resto del "
           f"mundo van de {M(RM, '< 6.0'):g} muertes en los sismos menores de 6 a {M(RM, '≥ 8.0'):g} en los de 8 o más. "
-          f"Kruskal-Wallis sale significativa en el resto del mundo y en México, con p igual a {kM.p:.3f}. Con Dunn "
+          f"Kruskal-Wallis sale significativa en el resto del mundo, con p menor que 0.001, y en México, con p igual a {kM.p:.3f}. Con Dunn "
           "vimos que en México solo hay diferencia entre los sismos de 6 a 6.9 y los de 8 o más. En Oaxaca no hicimos "
           "la prueba porque solo una categoría tiene cinco casos o más. Entre niveles no hubo diferencias "
           "significativas.", "Resultados")
