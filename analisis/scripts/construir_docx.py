@@ -201,6 +201,10 @@ def tabla(num, titulo, encabezado, filas, nota_txt, anchos=None, alinear=None):
     t = doc.add_table(rows=1 + len(filas), cols=len(encabezado))
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
     t.style = doc.styles["Normal Table"]
+    mar = OxmlElement("w:tblCellMar")                    # márgenes de celda chicos: que las cifras no se partan
+    for lado in ("left", "right"):
+        e = OxmlElement(f"w:{lado}"); e.set(qn("w:w"), "45"); e.set(qn("w:type"), "dxa"); mar.append(e)
+    t._tbl.tblPr.append(mar)
     for j, h in enumerate(encabezado):
         c = t.rows[0].cells[j]; c.text = ""
         p = _sencillo(c.paragraphs[0], align=WD_ALIGN_PARAGRAPH.CENTER)
@@ -491,7 +495,7 @@ tabla(2, "Estadísticos descriptivos de magnitud, profundidad, intensidad y muer
       "Nota: Elaboración propia con información de Tripodis (2021). n = registros con dato; las muertes se describen "
       "solo con los sismos que las reportan. DE = desviación estándar; Q1 y Q3 = primer y tercer cuartil; "
       "MMI = intensidad de Mercalli modificada.",
-      anchos=[2.6, 2.9, 1.2, 1.3, 1.4, 1.3, 1.1, 1.2, 1.0, 1.6])
+      anchos=[2.0, 2.6, 1.2, 1.4, 1.8, 1.6, 1.1, 1.1, 1.0, 1.5])
 P(f"Con las muertes la asimetría es enorme en los tres niveles. En el resto del mundo la mediana es de "
   f"{D(RM,'Muertes','mediana'):.0f}, pero unos cuantos desastres suben la media a {n(D(RM,'Muertes','media'))}; "
   f"el peor de todos dejó {n(D(RM,'Muertes','max'))} víctimas. En México la mediana es "
@@ -525,7 +529,7 @@ tabla(3, "Correlación de Spearman de la magnitud y de la profundidad con el nú
       ["Variable", "Nivel", "n", "ρ", "IC 95 %", "Valor p", "¿Signif.?"], filas,
       "Nota: Elaboración propia con información de Tripodis (2021). Solo sismos con muertes reportadas (y, para la "
       "profundidad, con profundidad registrada). IC 95 % por remuestreo con 5,000 repeticiones. α = 0.05.",
-      anchos=[2.4, 3.2, 1.3, 1.5, 3.2, 1.7, 1.6])
+      anchos=[2.4, 3.1, 1.3, 1.4, 3.1, 1.7, 1.8])
 figura(4, "fig04_dispersion_magnitud.png", "Magnitud y número de muertes por nivel geográfico",
        f"{FUENTE} Eje vertical en escala logarítmica. Solo sismos con muertes reportadas.")
 P(f"Para ver que la relación no es automática basta mirar algunos casos de la base. En 1985, un sismo de magnitud "
@@ -605,7 +609,7 @@ tabla(5, "Prueba de Kruskal-Wallis de las muertes entre categorías de magnitud 
       ["Nivel", "Categorías incluidas", "n", "H (gl)", "Valor p", "ε²", "Dunn-Bonferroni"], filas,
       "Nota: Elaboración propia con información de Tripodis (2021). Entran las categorías con al menos cinco sismos con "
       "muertes. ε² = H/(n − 1). Los valores p de cada par de Dunn están en el cuaderno de análisis.",
-      anchos=[2.6, 3.6, 1.2, 1.9, 1.5, 1.2, 3.0])
+      anchos=[2.4, 3.4, 1.3, 2.1, 1.6, 1.3, 3.0])
 P("Entre niveles el resultado cambia: no hay diferencias. Comparando grupos excluyentes (resto del mundo, México sin "
   f"Oaxaca y Oaxaca), las muertes no difieren de forma significativa (H = {kw_all.H:.2f}; {fp(kw_all.p)}). Tampoco "
   "cuando comparamos solo los sismos de 7.0 a 7.9, que es la categoría con casos suficientes en los tres grupos "
@@ -724,7 +728,7 @@ DICC = [
 ]
 tabla("A1", "Diccionario de las variables de la base limpia usadas en el análisis", ["Variable", "Descripción", "Tipo", "Escala"], DICC,
       "Nota: Elaboración propia con información de NGDC/WDS (s.f.) y Tripodis (2021). * Variables creadas durante la "
-      "curación de los datos.", anchos=[3.4, 6.4, 3.6, 1.8], alinear=[WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT])
+      "curación de los datos.", anchos=[3.8, 6.0, 3.6, 1.8], alinear=[WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT])
 
 doc.save(SALIDA)
 print("Escrito:", SALIDA)
