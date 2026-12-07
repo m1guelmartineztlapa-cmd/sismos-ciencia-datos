@@ -258,14 +258,15 @@ doc.add_paragraph()
 # =================================================================== RESUMEN
 H1("Resumen")
 RESUMEN = (
-    "La magnitud suele tomarse como el dato que resume el peligro de un sismo, pero cuántas personas mueren depende "
-    "también de la exposición y la vulnerabilidad. El objetivo es analizar la relación entre la magnitud y las muertes "
-    "de los sismos significativos en el mundo, México y Oaxaca entre 1900 y 2021. Se trabaja con la metodología de "
-    f"ciencia de datos de IBM y {n(C['registros'])} registros de la NOAA, usando Spearman, Kruskal-Wallis y Dunn. Hay "
-    f"asociación positiva y significativa en el resto del mundo (ρ = {r3(sR.rho)}) y en México (ρ = {r3(sM.rho)}). En "
-    f"Oaxaca no aparece (ρ = {r3(sO.rho)}; {fp(sO.p)}; n = {int(sO.n)}). La profundidad no se relaciona con las "
-    "muertes; las medianas, en cambio, sí suben con la categoría de magnitud. Se concluye que la magnitud ayuda a "
-    "orientar la prevención, pero sola no alcanza para decidir prioridades, menos en Oaxaca."
+    "La magnitud suele tomarse como el dato que resume el peligro de un sismo, aunque el número de muertes depende "
+    "también de la exposición y la vulnerabilidad. El objetivo es analizar la relación entre la "
+    "magnitud y las muertes de los sismos significativos en el mundo, México y Oaxaca entre 1900 y 2021. Se "
+    f"sigue la metodología de ciencia de datos de IBM con {n(C['registros'])} registros de la NOAA y se aplican "
+    f"Spearman, Kruskal-Wallis y Dunn. La asociación es positiva y significativa en el resto del mundo (ρ = {r3(sR.rho)}) "
+    f"y en México (ρ = {r3(sM.rho)}), pero no en Oaxaca (ρ = {r3(sO.rho)}; {fp(sO.p)}; n = {int(sO.n)}). Con la "
+    "profundidad no hay relación; las medianas de muertes, en cambio, sí crecen con la categoría de "
+    "magnitud. Se concluye que la magnitud sirve para orientar la prevención, pero no basta para fijar prioridades, y "
+    "en Oaxaca todavía menos."
 )
 P(RESUMEN)
 p = doc.add_paragraph(); _primer["v"] = False
@@ -277,41 +278,41 @@ p.add_run("Q54, C14.")
 
 # =================================================================== INTRODUCCIÓN
 H1("Introducción")
-P("La mayoría de los sismos del mundo ocurre en una misma franja. Alrededor del 90 % se genera en el Cinturón de "
-  "Fuego, la franja de subducción que rodea al Pacífico; el cinturón Alpino, que le sigue, junta apenas entre el 5 y "
-  "el 6 % (United States Geological Survey [USGS], s.f.). Con las muertes la historia es otra. La base de sismos "
-  f"significativos de la NOAA cuenta {n(cm.muertes.sum())} muertes entre 1900 y 2021, repartidas en "
-  f"{n(C['con_muertes'])} eventos con víctimas reportadas (Tripodis, 2021), y los más letales no siempre son los más "
-  "grandes. El caso de Haití en 2010 lo muestra: con magnitud 7.0, es el sismo con más muertes de toda la base, por encima de otros de magnitud "
-  "mayor que 9.")
-P("México está dentro de esa franja. Frente a su costa del Pacífico, la placa de Cocos se hunde debajo de la de "
-  "Norteamérica y la del Caribe. De ahí salen dos tipos de sismos: los de subducción y los de falla normal, que se "
-  "rompen dentro de la placa que va bajando. Los dos grandes de septiembre de 2017 fueron de este segundo tipo "
-  "(Servicio Sismológico Nacional [SSN], 2017a, 2017b). En la memoria del país hay dos fechas que pesan: el sismo de "
+P("Casi todos los sismos del planeta se concentran en una sola franja. Alrededor del 90 % ocurre en el Cinturón de "
+  "Fuego, la zona de subducción que rodea al Pacífico, y el cinturón Alpino, el segundo en importancia, reúne apenas "
+  "entre el 5 y el 6 % (United States Geological Survey [USGS], s.f.). Las muertes no siguen ese patrón. La base de "
+  f"sismos significativos de la NOAA registra {n(cm.muertes.sum())} muertes entre 1900 y 2021, en "
+  f"{n(C['con_muertes'])} eventos con víctimas reportadas (Tripodis, 2021), y los más letales no siempre son los de "
+  "mayor magnitud. Haití, en 2010, tuvo magnitud 7.0 y aun así es el sismo con más muertes de toda la base; varios de "
+  "magnitud mayor que 9 dejaron menos.")
+P("México forma parte de esa franja. Frente a la costa del Pacífico, la placa de Cocos se mete por debajo de la de "
+  "Norteamérica y de la del Caribe, y eso produce dos tipos de sismos: los de subducción y los de falla normal, que "
+  "se rompen dentro de la placa que se hunde. Los dos grandes sismos de septiembre de 2017 fueron de falla normal "
+  "(Servicio Sismológico Nacional [SSN], 2017a, 2017b). Dos fechas siguen pesando en la memoria del país: el sismo de "
   f"Michoacán de 1985 (magnitud {c85.magnitud}, {n(c85.muertes)} muertes en la base) y la secuencia de 2017 "
-  "(Tripodis, 2021). El 7 de septiembre de ese año, uno de magnitud "
-  f"{c17a.magnitud} en el golfo de Tehuantepec dejó {int(c17a.muertes)} muertes. Doce días después vino otro, de "
-  f"magnitud {c17b.magnitud}, con epicentro entre Puebla y Morelos, a unos 120 km de la capital, y dejó "
-  f"{int(c17b.muertes)} (SSN, 2017a, 2017b; Tripodis, 2021). El segundo liberó decenas de veces menos energía. Aun "
-  "así, murieron casi cuatro veces más personas.")
-P("¿Y Oaxaca? Es el estado que más tiembla. En los mapas anuales de sismicidad del SSN, más o menos uno de cada "
-  "cuatro sismos registrados en México tiene su epicentro ahí, y en 2025 volvió a ser el estado con más eventos "
-  "(N+, 2026). A quien decide en qué invertir para prevenir le sirve saber si la magnitud anticipa bien lo que "
-  "pasará después de un sismo en Oaxaca.")
-P("Ese es el problema que nos interesa. Cuando se habla públicamente de un sismo, la magnitud es casi lo único que "
-  "se dice. Pero si su relación con las muertes es débil, o cambia de una región a otra, guiarse solo por ella puede "
-  "dejar sin atención lugares donde un sismo moderado mata porque la gente vive cerca, el suelo es blando o las "
-  "casas son frágiles.")
+  "(Tripodis, 2021). El 7 de septiembre de ese año, un sismo de magnitud "
+  f"{c17a.magnitud} en el golfo de Tehuantepec causó {int(c17a.muertes)} muertes. Doce días después, otro de "
+  f"magnitud {c17b.magnitud}, con epicentro entre Puebla y Morelos, a unos 120 km de la capital, causó "
+  f"{int(c17b.muertes)} (SSN, 2017a, 2017b; Tripodis, 2021). El segundo liberó decenas de veces menos energía y, sin "
+  "embargo, murieron casi cuatro veces más personas.")
+P("Oaxaca es el estado que más tiembla. En los mapas anuales de sismicidad del SSN, cerca de uno de cada cuatro "
+  "sismos registrados en México tiene ahí su epicentro, y en 2025 volvió a ocupar el primer lugar en número de "
+  "eventos (N+, 2026). Para quien decide en qué invertir para prevenir, es útil saber si la magnitud de un sismo en "
+  "Oaxaca permite anticipar lo que pasará después.")
+P("De ahí sale el problema de este trabajo. En las noticias, la magnitud suele ser casi el único dato que se da de un "
+  "sismo. Si su relación con las muertes es débil, o cambia de una región a otra, fijarse solo en ella puede dejar "
+  "sin atención lugares donde un sismo moderado mata porque la gente vive cerca, el suelo es blando o las viviendas "
+  "son frágiles.")
 H2("Entendimiento del negocio y stakeholders")
-P("Aquí el «negocio» es la gestión del riesgo sísmico. La decisión que queremos apoyar cabe en una pregunta: "
-  "¿alcanza con la magnitud para priorizar simulacros, revisiones estructurales, campañas y protocolos de respuesta, "
-  "o hay que agregarle indicadores de exposición y vulnerabilidad?")
-P("A cuatro grupos les importa la respuesta. Protección Civil y los gobiernos (federal, estatal y municipal) tienen "
-  "que repartir un presupuesto que no alcanza para todo y decidir a partir de qué punto se activa una respuesta. El "
-  "Servicio Sismológico Nacional quiere que la magnitud que publica no se lea como un pronóstico de daños. La "
-  "población de Oaxaca y del resto de México no debería bajar la guardia cuando oye «sismo moderado», porque también "
-  "pueden ser mortales. Y a constructoras y aseguradoras les importa saber qué más, aparte de la magnitud, explica las "
-  "pérdidas, porque de eso dependen las normas de diseño y las primas.")
+P("En este caso, el «negocio» es la gestión del riesgo sísmico. La decisión que buscamos apoyar se puede plantear "
+  "así: ¿basta la magnitud para decidir dónde hacer primero simulacros, revisiones estructurales, campañas y "
+  "protocolos de respuesta, o hace falta sumarle indicadores de exposición y vulnerabilidad?")
+P("La respuesta le interesa a cuatro grupos. Protección Civil y los gobiernos (federal, estatal y municipal) reparten "
+  "un presupuesto limitado y tienen que fijar desde qué punto se activa una respuesta. Al Servicio Sismológico "
+  "Nacional le importa que la magnitud que publica no se interprete como un pronóstico de daños. La población de "
+  "Oaxaca y del resto del país no debería confiarse cuando escucha «sismo moderado», porque esos sismos también "
+  "pueden ser mortales. Por último, a constructoras y aseguradoras les sirve saber qué otros factores, además de la "
+  "magnitud, explican las pérdidas, ya que de eso dependen las normas de diseño y las primas.")
 H2("Revisión de la literatura")
 P("Los estudios que revisamos coinciden en algo: sin magnitud no hay muertes, pero la magnitud sola no las explica. Jaiswal y "
   "Wald (2010) desarrollaron el modelo empírico que usa PAGER, el sistema del Servicio Geológico de Estados Unidos. La "
