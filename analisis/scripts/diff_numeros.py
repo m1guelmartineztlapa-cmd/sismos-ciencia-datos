@@ -9,7 +9,7 @@ from docx import Document
 
 sys.stdout.reconfigure(encoding="utf-8")
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
-ANT = RAIZ / "respaldo" / "2026-12-01" / "Proyecto_Final_Sismos_Equipo5.docx"
+ANT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ / "respaldo" / "2026-12-01" / "Proyecto_Final_Sismos_Equipo5.docx"
 NUE = RAIZ / "entregables" / "Proyecto_Final_Sismos_Equipo5.docx"
 
 

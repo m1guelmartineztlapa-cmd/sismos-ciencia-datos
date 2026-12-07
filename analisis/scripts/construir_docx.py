@@ -255,14 +255,14 @@ doc.add_paragraph()
 H1("Resumen")
 RESUMEN = (
     "La magnitud suele tomarse como la medida principal del peligro sísmico, aunque las víctimas dependen también de "
-    "la exposición y la vulnerabilidad. El objetivo es analizar la relación entre la magnitud y las muertes "
-    "de los sismos significativos en el mundo, México y Oaxaca entre 1900 y 2021. Se aplica la metodología de ciencia "
-    f"de datos de IBM a {n(C['registros'])} registros de la base de la NOAA publicada en Kaggle, con correlación de "
-    "Spearman, Kruskal-Wallis y prueba de Dunn. La asociación resulta positiva y significativa en el "
-    f"resto del mundo (ρ = {r3(sR.rho)}) y en México (ρ = {r3(sM.rho)}). En Oaxaca no lo es (ρ = {r3(sO.rho)}; "
-    f"{fp(sO.p)}; n = {int(sO.n)}), y la profundidad no se asocia con ellas. Las medianas de muertes crecen con "
-    "la categoría de magnitud. Se concluye que la magnitud orienta la prevención, pero no basta para priorizarla, sobre "
-    "todo en Oaxaca."
+    "la exposición y la vulnerabilidad. El objetivo es analizar la relación entre la magnitud y las muertes de los "
+    "sismos significativos en el mundo, México y Oaxaca entre 1900 y 2021. Con la metodología de ciencia de datos de "
+    f"IBM se analizaron {n(C['registros'])} registros de la base de la NOAA publicada en Kaggle, con correlación de "
+    "Spearman, Kruskal-Wallis y prueba de Dunn. La asociación es positiva y significativa en el resto del mundo "
+    f"(ρ = {r3(sR.rho)}) y en México (ρ = {r3(sM.rho)}), pero no en Oaxaca (ρ = {r3(sO.rho)}; {fp(sO.p)}; "
+    f"n = {int(sO.n)}). La profundidad no se asocia con las muertes, y las medianas de muertes suben con la categoría "
+    "de magnitud. Se concluye que la magnitud orienta la prevención, pero no alcanza para priorizarla, sobre todo en "
+    "Oaxaca."
 )
 P(RESUMEN)
 p = doc.add_paragraph(); _primer["v"] = False
@@ -274,88 +274,85 @@ p.add_run("Q54, C14.")
 
 # =================================================================== INTRODUCCIÓN
 H1("Introducción")
-P("Los sismos se reparten de forma muy desigual en el planeta. Alrededor del 90 % de los sismos del mundo se genera en "
-  "el Cinturón de Fuego, la franja de subducción que rodea al océano Pacífico; el cinturón Alpino, segunda zona más "
-  "activa, reúne apenas entre el 5 y el 6 % (United States Geological Survey [USGS], s.f.). La geografía de las "
-  "muertes no sigue con exactitud a la de los sismos. Entre 1900 y 2021, la base de sismos significativos de la NOAA "
+P("Los sismos no se reparten de forma pareja en el planeta. Alrededor del 90 % ocurre en el Cinturón de Fuego, la "
+  "franja de subducción que rodea al océano Pacífico. El cinturón Alpino, que es la segunda zona más activa, apenas "
+  "reúne entre el 5 y el 6 % (United States Geological Survey [USGS], s.f.). Las muertes no siguen exactamente ese "
+  "mapa. Entre 1900 y 2021, la base de sismos significativos de la NOAA "
   f"registra {n(cm.muertes.sum())} muertes en {n(C['con_muertes'])} eventos con víctimas reportadas (Tripodis, 2021), "
-  "y los casos más letales no siempre son los de mayor magnitud. El sismo de Haití de 2010, de magnitud 7.0, es el más "
-  "mortal de toda la base y supera a eventos de magnitud mayor que 9.")
-P("México forma parte de esa franja de alta actividad. Frente a su costa del Pacífico, la placa de Cocos se hunde bajo "
-  "las de Norteamérica y del Caribe. Ese proceso produce sismos de subducción y también sismos de falla normal dentro "
-  "de la placa que se hunde, como los dos grandes eventos de septiembre de 2017 (Servicio Sismológico Nacional [SSN], "
-  "2017a, 2017b). En la memoria colectiva del país pesan el sismo de Michoacán de 1985, de magnitud "
+  "y los más letales no siempre son los de mayor magnitud. El caso más claro es Haití en 2010: con magnitud 7.0, es "
+  "el sismo más mortal de toda la base, por encima de eventos de magnitud mayor que 9.")
+P("México está dentro de esa franja. Frente a su costa del Pacífico, la placa de Cocos se mete por debajo de las de "
+  "Norteamérica y del Caribe. Así se generan sismos de subducción, y también sismos de falla normal dentro de la "
+  "placa que se hunde, como los dos grandes de septiembre de 2017 (Servicio Sismológico Nacional [SSN], "
+  "2017a, 2017b). Dos episodios pesan en la memoria del país: el sismo de Michoacán de 1985, de magnitud "
   f"{c85.magnitud}, con {n(c85.muertes)} muertes registradas en la base, y la secuencia de 2017 (Tripodis, 2021). "
-  "El 7 de septiembre, un sismo de magnitud "
-  f"{c17a.magnitud} en el golfo de Tehuantepec dejó {int(c17a.muertes)} muertes; doce días después, otro de magnitud "
+  "El 7 de septiembre de ese año, un sismo de magnitud "
+  f"{c17a.magnitud} en el golfo de Tehuantepec dejó {int(c17a.muertes)} muertes. Doce días después, otro de magnitud "
   f"{c17b.magnitud}, con epicentro en el límite entre Puebla y Morelos y a unos 120 km de la capital, dejó "
-  f"{int(c17b.muertes)} (SSN, 2017a, 2017b; Tripodis, 2021). El segundo liberó decenas de veces menos energía y causó "
-  "casi cuatro veces más víctimas.")
-P("Dentro del país, Oaxaca es el estado con mayor actividad. Según los mapas de sismicidad anual del SSN, cerca de uno "
-  "de cada cuatro sismos registrados en México tiene su epicentro en territorio oaxaqueño, y en 2025 volvió a ser el "
-  "estado con más eventos (N+, 2026). Para quien decide dónde invertir "
-  "en prevención, importa saber si la magnitud anticipa bien las consecuencias de un sismo en Oaxaca.")
-P("De ahí surge la problemática de este trabajo. En la comunicación pública, la magnitud funciona casi como el único "
-  "resumen del peligro. Si su relación con las muertes es débil, o cambia de una región a otra, priorizar solo "
-  "por magnitud puede dejar desatendidas zonas donde sismos moderados resultan letales por la cercanía a la población, "
-  "el tipo de suelo o la fragilidad de las construcciones.")
+  f"{int(c17b.muertes)} (SSN, 2017a, 2017b; Tripodis, 2021). El segundo liberó decenas de veces menos energía y aun "
+  "así causó casi cuatro veces más víctimas.")
+P("Dentro del país, Oaxaca es el estado que más tiembla. Según los mapas de sismicidad anual del SSN, cerca de uno "
+  "de cada cuatro sismos registrados en México tiene su epicentro en Oaxaca, y en 2025 volvió a ser el estado con "
+  "más eventos (N+, 2026). Por eso, a quien decide dónde invertir en prevención le conviene saber si la magnitud "
+  "anticipa bien lo que deja un sismo en Oaxaca.")
+P("De ahí sale la problemática de este trabajo. En la comunicación pública, la magnitud funciona casi como el único "
+  "resumen del peligro. Si su relación con las muertes es débil, o cambia según la región, priorizar solo por "
+  "magnitud puede dejar sin atención zonas donde un sismo moderado resulta letal porque la población está cerca, el "
+  "suelo es blando o las construcciones son frágiles.")
 H2("Entendimiento del negocio y stakeholders")
-P("En este proyecto, el «negocio» es la gestión del riesgo sísmico. El análisis busca apoyar una decisión: si basta la "
-  "magnitud para priorizar acciones de prevención (simulacros, revisión estructural, campañas informativas y "
-  "protocolos de respuesta) o si hace falta combinarla con indicadores de exposición y vulnerabilidad.")
-P("Esa respuesta interesa a cuatro grupos. Las unidades de Protección Civil y los gobiernos federal, estatal y "
-  "municipal necesitan criterios para repartir recursos limitados y fijar umbrales de respuesta. Al Servicio "
-  "Sismológico Nacional le interesa que la magnitud que informa se interprete con su alcance real y no como una "
-  "predicción de daños. La población de Oaxaca y del resto de México "
-  "necesita una percepción del riesgo que no se relaje ante sismos «moderados» que pueden ser mortales. Las "
-  "constructoras y aseguradoras, por último, necesitan saber qué factores, además de la magnitud, explican "
-  "las pérdidas, para orientar normas de diseño y primas.")
+P("En este proyecto, el «negocio» es la gestión del riesgo sísmico. Queremos apoyar una decisión concreta: si la "
+  "magnitud basta para priorizar la prevención (simulacros, revisión estructural, campañas informativas, protocolos "
+  "de respuesta) o si hay que combinarla con indicadores de exposición y vulnerabilidad.")
+P("La respuesta le sirve a cuatro grupos. Protección Civil y los gobiernos federal, estatal y municipal necesitan "
+  "criterios para repartir recursos que no alcanzan para todo y para fijar umbrales de respuesta. Al Servicio "
+  "Sismológico Nacional le conviene que la magnitud que publica se entienda con su alcance real y no como una "
+  "predicción de daños. La población de Oaxaca y del resto de México necesita no relajarse ante sismos «moderados», "
+  "que también pueden matar. Las constructoras y aseguradoras quieren saber qué otros factores explican las "
+  "pérdidas, para ajustar normas de diseño y primas.")
 H2("Revisión de la literatura")
-P("La literatura coincide en que la magnitud es una condición necesaria, pero no suficiente, para explicar las "
+P("Los estudios que revisamos coinciden en que la magnitud es necesaria, pero no suficiente, para explicar las "
   "muertes. Jaiswal y Wald (2010) construyeron el modelo empírico que usa el sistema PAGER del Servicio Geológico de "
-  "Estados Unidos. En él, las muertes de un sismo se estiman al multiplicar la población expuesta a cada nivel de "
-  "intensidad por una tasa de mortalidad propia de cada país o región, de modo que dos sismos iguales pueden dejar "
-  "saldos muy distintos según dónde ocurran. Li et al. (2021) ajustaron para China continental modelos regionales que "
-  "combinan población expuesta e Índice de Desarrollo Humano. Aun así, solo consiguieron que más del 85 % de sus "
-  "estimaciones cayera dentro de un orden de magnitud del valor real.")
-P("Otros estudios subrayan el papel de la exposición y del desarrollo. Con datos de 73 países, Kahn (2005) mostró que "
-  "las naciones más ricas no sufren menos desastres, pero sí menos muertes, y que las democracias y las instituciones "
-  "de mayor calidad reducen la mortalidad. He et al. (2021) analizaron las zonas sísmicas del mundo entre 1990 y 2015. "
-  "Al controlar otros factores, el tamaño de la población se asoció positivamente con las muertes y la superficie "
-  "urbana, negativamente; casi tres cuartas partes de las muertes ocurrieron en países en desarrollo con tasas de "
-  "urbanización de entre 20 y 60 %. Según Holzer y Savage (2013), los sismos con más de 100,000 muertes se han vuelto "
-  "más frecuentes conforme crece la población mundial.")
-P("Wyss et al. (2023) compilaron un "
-  "catálogo mundial de 2,795 reportes de muertes por sismo y advierten que eventos de magnitud cercana a 5 pueden "
-  "causar un número considerable de víctimas. Estiman también que el registro de sismos mortales solo es completo a "
-  "partir de 1927 para eventos con más de 16 muertes. Los mismos autores proponen medir la «carga» anual de muertes en "
-  "relación con la población y muestran que esa carga ha disminuido en 18 países, algo que atribuyen a construcciones "
-  "más resistentes y a la migración hacia edificios más sólidos (Wyss et al., 2024).")
-P("Para México, los estudios del sismo del 19 de septiembre de 2017 confirman que las condiciones locales pesan tanto "
-  "como la energía liberada. Roeslin et al. (2020) documentaron 77 edificios con colapso total o parcial y más de 8,000 "
-  "con daños, concentrados en los suelos blandos y de transición de la Ciudad de México; los inmuebles reforzados "
-  "después de 1985 se comportaron bien. Álvarez-Díaz (2020) encontró que en ese sismo murieron más mujeres que "
-  "hombres, y que la diferencia no se explica por la distribución de la población ni por el azar.")
-P("Queda así un vacío. Los estudios citados estiman modelos de pérdidas con datos de exposición que no siempre están "
-  "disponibles, o se concentran en un solo evento. Son escasos los análisis que, con una misma base pública, comparan "
-  "la fuerza de la asociación entre magnitud y muertes en tres escalas geográficas anidadas (el mundo, un país y un "
-  "estado). Esa comparación permite ver si la regla «a mayor magnitud, más muertes» se sostiene en la escala donde se "
-  "decide la prevención.")
-P("Por lo anterior, el objetivo general de este proyecto es analizar la relación entre la magnitud de los sismos "
-  "significativos y el número de muertes que provocan, y comparar su comportamiento en el resto del mundo, en México "
-  "y en Oaxaca durante el periodo 1900–2021, mediante la descripción de los sismos, la correlación de Spearman de la "
-  "magnitud y de la profundidad con las muertes, y la comparación de muertes entre categorías de magnitud.")
+  "Estados Unidos. Ese modelo multiplica la población expuesta a cada nivel de intensidad por una tasa de mortalidad "
+  "propia de cada país o región, así que dos sismos iguales pueden dejar saldos muy distintos según dónde ocurran. "
+  "Li et al. (2021) ajustaron para China continental modelos regionales con población expuesta e Índice de "
+  "Desarrollo Humano, y aun así solo lograron que más del 85 % de sus estimaciones quedara dentro de un orden de "
+  "magnitud del valor real.")
+P("La exposición y el desarrollo aparecen en varios trabajos. Con datos de 73 países, Kahn (2005) mostró que los "
+  "países más ricos no tienen menos desastres, pero sí menos muertes, y que la democracia y las instituciones de "
+  "mayor calidad reducen la mortalidad. He et al. (2021) analizaron las zonas sísmicas del mundo entre 1990 y 2015. "
+  "Al controlar otros factores, el tamaño de la población se asoció positivamente con las muertes, y la superficie "
+  "urbana, negativamente. Casi tres cuartas partes de las muertes ocurrieron en países en desarrollo con una "
+  "urbanización de entre 20 y 60 %. Holzer y Savage (2013) encontraron que los sismos de más de 100,000 muertes se "
+  "han vuelto más frecuentes conforme crece la población mundial.")
+P("Wyss et al. (2023) reunieron un catálogo mundial de 2,795 reportes de muertes por sismo. Advierten que un evento "
+  "de magnitud cercana a 5 puede causar un número considerable de víctimas, y calculan que el registro de sismos "
+  "mortales solo está completo desde 1927, y solo para eventos con más de 16 muertes. Después propusieron medir la "
+  "«carga» anual de muertes en relación con la población. Esa carga bajó en 18 países, y los autores lo atribuyen a "
+  "construcciones más resistentes y a la migración hacia edificios más sólidos (Wyss et al., 2024).")
+P("En México, los estudios del sismo del 19 de septiembre de 2017 muestran que las condiciones locales pesan tanto "
+  "como la energía liberada. Roeslin et al. (2020) documentaron 77 edificios con colapso total o parcial y más de "
+  "8,000 con daños, concentrados en los suelos blandos y de transición de la Ciudad de México; los inmuebles "
+  "reforzados después de 1985 resistieron bien. Álvarez-Díaz (2020) encontró que en ese sismo murieron más mujeres "
+  "que hombres, y que la diferencia no se explica ni por cómo se distribuye la población ni por azar.")
+P("Aquí vimos un hueco. Los estudios citados estiman modelos de pérdidas con datos de exposición que no siempre "
+  "existen, o se enfocan en un solo sismo. En lo que revisamos encontramos pocos análisis que, con una misma base "
+  "pública, comparen qué tan fuerte es la asociación entre magnitud y muertes en tres escalas anidadas: el mundo, un "
+  "país y un estado. Esa comparación deja ver si la regla «a mayor magnitud, más muertes» sigue valiendo en la "
+  "escala donde se decide la prevención.")
+P("Por eso, el objetivo general de este proyecto es analizar la relación entre la magnitud de los sismos "
+  "significativos y el número de muertes que provocan, comparando el resto del mundo, México y Oaxaca en el periodo "
+  "1900–2021. Para lograrlo describimos los sismos, calculamos la correlación de Spearman de la magnitud y de la "
+  "profundidad con las muertes, y comparamos las muertes entre categorías de magnitud.")
 
 # =================================================================== MATERIALES Y MÉTODOS
 H1("Materiales y métodos")
-P("La investigación tuvo un enfoque cuantitativo, un alcance descriptivo y correlacional y un diseño no experimental, "
-  "retrospectivo y transversal, sin pretender establecer causalidad. La unidad de análisis fue el sismo "
-  "significativo; la población de estudio, los sismos registrados en la base de la NOAA entre 1900 y 2021.")
-P("El trabajo siguió la metodología fundamental de ciencia de datos de IBM (Rollins, 2015), que organiza un proyecto "
-  "en diez etapas, desde la definición del problema hasta el uso y la mejora de la solución (Figura 1). Es "
-  "iterativa: los hallazgos de una etapa pueden obligar a volver a otra anterior, como ocurrió en la preparación de "
-  "los datos. En el documento original "
-  "en español, las etapas 4 y 9 se llaman «recopilación de datos» e «implementación».")
+P("Fue una investigación cuantitativa, de alcance descriptivo y correlacional, con un diseño no experimental, "
+  "retrospectivo y transversal; no buscamos probar causalidad. La unidad de análisis fue el sismo significativo, y "
+  "la población de estudio, los sismos registrados en la base de la NOAA entre 1900 y 2021.")
+P("Seguimos la metodología fundamental de ciencia de datos de IBM (Rollins, 2015), que divide un proyecto en diez "
+  "etapas, desde definir el problema hasta usar y mejorar la solución (Figura 1). Es iterativa: lo que aparece en "
+  "una etapa puede obligar a regresar a otra anterior, y eso nos pasó en la preparación de los datos. En el "
+  "documento original en español, las etapas 4 y 9 se llaman «recopilación de datos» e «implementación».")
 figura(1, "fig01_ciclo_ibm.png", "Etapas de la metodología fundamental de ciencia de datos de IBM",
        "Nota: Elaboración propia con información de Rollins (2015). Los colores agrupan las etapas por propósito: "
        "definir el problema, obtener y preparar los datos, modelar y evaluar, y usar y mejorar la solución.")
@@ -363,50 +360,50 @@ figura(1, "fig01_ciclo_ibm.png", "Etapas de la metodología fundamental de cienc
 ETAPAS = [
     ("Etapa 1. Comprensión del negocio",
      "Es el punto de partida. Quienes necesitan la solución definen el problema, los objetivos y los requisitos desde "
-     "su propia perspectiva, y esa definición guía el resto del proceso (Rollins, 2015).",
-     "El problema se definió como la posible sobrevaloración de la magnitud como indicador del peligro. La decisión que "
-     "el análisis podía apoyar era la priorización de acciones de prevención en México y en Oaxaca. Se identificaron "
-     "cuatro stakeholders (Protección Civil y gobiernos, SSN, población, constructoras y aseguradoras), cuyas "
-     "necesidades se tradujeron en la pregunta general y en cuatro objetivos específicos."),
+     "su punto de vista, y esa definición guía todo lo demás (Rollins, 2015).",
+     "Definimos el problema como la posible sobrevaloración de la magnitud como indicador del peligro. La decisión que "
+     "el análisis podía apoyar era cómo priorizar la prevención en México y en Oaxaca. Identificamos cuatro "
+     "stakeholders (Protección Civil y gobiernos, SSN, población, constructoras y aseguradoras) y convertimos sus "
+     "necesidades en la pregunta general y en cuatro objetivos específicos."),
     ("Etapa 2. Enfoque analítico",
-     "Consiste en expresar el problema en términos de técnicas estadísticas o de aprendizaje automático y en elegir "
-     "las que mejor se ajustan al resultado buscado.",
-     "Puesto que la pregunta busca asociar y comparar, y no predecir, se eligió un enfoque descriptivo y correlacional "
-     "con pruebas no paramétricas. La correlación de Spearman midió la fuerza y la dirección de la relación, y la "
-     "prueba de Kruskal-Wallis (Kruskal y Wallis, 1952), con comparaciones de Dunn (1964), contrastó las muertes entre "
-     "categorías de magnitud. Los modelos predictivos se descartaron porque no forman parte del objetivo y porque la "
-     "base no contiene variables de exposición ni de vulnerabilidad."),
+     "Aquí el problema se traduce a técnicas estadísticas o de aprendizaje automático, y se eligen las que mejor "
+     "encajan con lo que se quiere obtener.",
+     "Como la pregunta busca asociar y comparar, no predecir, elegimos un enfoque descriptivo y correlacional con "
+     "pruebas no paramétricas. Con la correlación de Spearman medimos la fuerza y la dirección de la relación. Con la "
+     "prueba de Kruskal-Wallis (Kruskal y Wallis, 1952) y las comparaciones de Dunn (1964) contrastamos las muertes "
+     "entre categorías de magnitud. Dejamos fuera los modelos predictivos porque no forman parte del objetivo y porque "
+     "la base no trae variables de exposición ni de vulnerabilidad."),
     ("Etapa 3. Requisitos de datos",
-     "Aquí se definen el contenido, el formato y las fuentes de datos que exige el enfoque elegido.",
-     "Para cada sismo se requirió magnitud, profundidad, intensidad, muertes, año, país y ubicación. La fuente debía "
-     "tener cobertura mundial, con detalle suficiente para identificar México y Oaxaca, empezar en la era instrumental "
+     "Se define qué datos pide el enfoque elegido: su contenido, su formato y de dónde salen.",
+     "Para cada sismo necesitábamos magnitud, profundidad, intensidad, muertes, año, país y ubicación. La fuente tenía "
+     "que cubrir todo el mundo con detalle suficiente para separar México y Oaxaca, empezar en la era instrumental "
      "(1900) y ser pública y citable."),
     ("Etapa 4. Recolección de datos",
-     "Se obtienen los datos de las fuentes disponibles y se valora si alcanzan. Si hay vacíos, puede ser necesario "
-     "revisar los requisitos.",
-     "Se descargó el archivo Earthquake.csv del conjunto *Earthquakes*, publicado en Kaggle con licencia Open "
+     "Se consiguen los datos de las fuentes disponibles y se revisa si alcanzan. Si hay huecos, a veces hay que volver "
+     "a los requisitos.",
+     "Descargamos el archivo Earthquake.csv del conjunto *Earthquakes*, publicado en Kaggle con licencia Open "
      "Database (Tripodis, 2021). Su autor lo armó con consultas SQL a la *Global Significant Earthquake Database* "
      "de la NOAA (National Geophysical Data Center / World Data Service [NGDC/WDS], s.f.). Esa base solo incluye "
-     "eventos que cumplen al menos un criterio de relevancia: daño de alrededor de un millón de dólares o más, 10 o más "
-     "muertes, magnitud de 7.5 o más, intensidad de Mercalli de X o más, o generación de tsunami. El archivo tiene "
-     "4,483 registros y 18 columnas."),
+     "eventos que cumplen al menos un criterio de relevancia: daños de alrededor de un millón de dólares o más, 10 o "
+     "más muertes, magnitud de 7.5 o más, intensidad de Mercalli de X o más, o que hayan generado un tsunami. El "
+     "archivo trae 4,483 registros y 18 columnas."),
     ("Etapa 5. Comprensión de datos",
-     "Los datos se exploran con estadística descriptiva y gráficas para conocer su contenido y su calidad, y para "
-     "detectar problemas que haya que corregir.",
-     "Se revisaron los tipos de datos, los valores faltantes y la cobertura temporal. Las seis columnas de magnitud por "
-     "escala estaban casi vacías, mientras que la magnitud principal no tenía faltantes. En la mayoría de los registros "
-     f"faltaban las muertes; en la base final, el {n(falt['muertes'],1)} % no las reporta. La intensidad falta en el "
-     f"{n(falt['intensidad'],1)} % y la profundidad en el {n(falt['profundidad_km'],1)} %. También se observó que el "
-     "estado de los sismos de México viene dentro del nombre de la ubicación y no en su propia columna. La base incluye "
+     "Se exploran los datos con estadística descriptiva y gráficas para saber qué contienen, qué tan confiables son y "
+     "qué problemas hay que corregir.",
+     "Revisamos los tipos de datos, los faltantes y los años que cubre la base. Las seis columnas de magnitud por "
+     "escala estaban casi vacías, pero la magnitud principal no tenía faltantes. Las muertes faltaban en la mayoría de "
+     f"los registros: en la base final, el {n(falt['muertes'],1)} % no las reporta. A la intensidad le falta el "
+     f"{n(falt['intensidad'],1)} % y a la profundidad el {n(falt['profundidad_km'],1)} %. Otro detalle: en los sismos "
+     "de México el estado viene escrito dentro del nombre de la ubicación, no en una columna aparte. La base trae "
      f"además {n(menos10)} sismos con menos de 10 muertes reportadas, que entraron por otro de los criterios de la NOAA."),
     ("Etapa 6. Preparación de datos",
-     "Agrupa la limpieza, la integración y la transformación que dejan los datos listos para el modelado. Suele ser la "
-     "etapa que más tiempo consume.",
-     "Se reutilizó sin cambios el cuaderno de limpieza en Python (pandas) aprobado en el avance, cuyos pasos resume la "
-     "Tabla 1. Las muertes faltantes no se imputaron, porque un vacío significa «no reportado» y no «cero». Los valores "
-     "extremos se conservaron, ya que corresponden a sismos reales. Se excluyó el registro de Chiapas de 1982 (magnitud "
-     "3.5 y 1,879 muertes), cuyas víctimas se deben a la erupción del Chichón, que causó cerca de 2,000 muertes "
-     "(Tilling, 2009). El diccionario de variables está en la Tabla A1 del Anexo."),
+     "Incluye la limpieza, la integración y la transformación que dejan los datos listos para modelar. Casi siempre es "
+     "la etapa que más tiempo lleva.",
+     "Reutilizamos sin cambios el cuaderno de limpieza en Python (pandas) que ya se había aprobado en el avance; la "
+     "Tabla 1 resume sus pasos. No imputamos las muertes faltantes, porque un vacío quiere decir «no reportado» y no "
+     "«cero». Los valores extremos se quedaron, ya que son sismos reales. Lo que sí excluimos fue el registro de "
+     "Chiapas de 1982 (magnitud 3.5 y 1,879 muertes): esas víctimas fueron de la erupción del Chichón, que causó cerca "
+     "de 2,000 muertes (Tilling, 2009). El diccionario de variables está en la Tabla A1 del Anexo."),
 ]
 for titulo_et, que, hicimos in ETAPAS:
     H2(titulo_et)
@@ -430,58 +427,57 @@ for titulo_et, que, hicimos in ETAPAS:
               anchos=[3.2, 9.2, 2.6], alinear=[WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.CENTER])
 
 H2("Etapa 7. Modelado")
-P("Aquí se aplican las técnicas definidas en el enfoque analítico para obtener modelos descriptivos o predictivos "
-  "que respondan la pregunta.")
-P("En este proyecto, el «modelo» fue un conjunto de pruebas estadísticas no paramétricas. Se eligieron porque las "
-  "muertes tienen una distribución muy asimétrica, con muchos eventos de pocas víctimas y unos cuantos de decenas de "
-  "miles. Para el objetivo 1 se calcularon n, media, mediana, desviación estándar, cuartiles, mínimo y máximo por "
-  "nivel, con histogramas y un mapa de epicentros. Para los objetivos 2 y 3 se calculó, solo con los sismos que "
-  "reportan muertes, la correlación de Spearman, que trabaja con rangos y resiste los valores extremos, junto con un "
-  "intervalo de confianza del 95 % por remuestreo (5,000 repeticiones). Para el objetivo 4 se obtuvo la mediana de "
-  "muertes por categoría de magnitud (menor de 6.0, de 6.0 a 6.9, de 7.0 a 7.9 y de 8.0 o más) y por nivel, y se "
-  "aplicó Kruskal-Wallis; si resultaba significativa, se aplicaba Dunn con corrección de Bonferroni. El tamaño del "
-  "efecto se expresó con ε² = H/(n − 1).")
-P("Los niveles fueron el resto del mundo, México en total (con Oaxaca) y Oaxaca. Para compararlos entre sí se usaron "
-  "grupos excluyentes (México sin Oaxaca). El análisis se hizo en Python con pandas, SciPy, scikit-posthocs y "
+P("Se aplican las técnicas definidas en el enfoque analítico para obtener modelos descriptivos o predictivos que "
+  "respondan la pregunta.")
+P("En nuestro caso, el «modelo» fue un conjunto de pruebas estadísticas no paramétricas. Las elegimos porque las "
+  "muertes tienen una distribución muy asimétrica: muchos sismos con pocas víctimas y unos cuantos con decenas de "
+  "miles. Para el objetivo 1 calculamos por nivel n, media, mediana, desviación estándar, cuartiles, mínimo y máximo, "
+  "e hicimos histogramas y un mapa de epicentros. Para los objetivos 2 y 3 usamos solo los sismos que reportan "
+  "muertes y calculamos la correlación de Spearman, que trabaja con rangos y aguanta bien los valores extremos, con "
+  "un intervalo de confianza del 95 % por remuestreo (5,000 repeticiones). Para el objetivo 4 sacamos la mediana de "
+  "muertes por categoría de magnitud (menor de 6.0, de 6.0 a 6.9, de 7.0 a 7.9 y de 8.0 o más) y por nivel, y "
+  "aplicamos Kruskal-Wallis; cuando salía significativa, seguíamos con Dunn y corrección de Bonferroni. El tamaño "
+  "del efecto lo expresamos con ε² = H/(n − 1).")
+P("Trabajamos con tres niveles: el resto del mundo, México en total (con Oaxaca) y Oaxaca. Para compararlos entre "
+  "sí usamos grupos excluyentes (México sin Oaxaca). Todo se hizo en Python con pandas, SciPy, scikit-posthocs y "
   "Matplotlib, con α = 0.05.")
 
 H2("Etapa 8. Evaluación")
-P("La evaluación revisa la calidad de los resultados y si de verdad responden al problema planteado antes de "
-  "ponerlos en uso.")
-P("Se aplicaron tres controles. Primero, la significancia se leyó junto con el intervalo de confianza de cada "
-  "correlación. Segundo, una regla de tamaño de muestra: una categoría entraba a Kruskal-Wallis solo con al menos "
-  "cinco sismos con muertes, y la prueba requería dos categorías o más, lo que dejó fuera a Oaxaca. Tercero, un "
-  "análisis de sensibilidad repitió la correlación conservando el registro del Chichón, solo con sismos desde 1960 y "
-  "sin el sismo de 1985. Se comprobó también que las cifras básicas coincidieran con las del avance.")
+P("Antes de usar los resultados, se revisa su calidad y si de verdad responden al problema.")
+P("Pusimos tres controles. El primero fue leer la significancia junto con el intervalo de confianza de cada "
+  "correlación. El segundo, una regla de tamaño de muestra: una categoría entraba a Kruskal-Wallis solo si tenía al "
+  "menos cinco sismos con muertes, y la prueba necesitaba dos categorías o más, así que Oaxaca quedó fuera. El "
+  "tercero fue un análisis de sensibilidad que repitió la correlación conservando el registro del Chichón, solo con "
+  "sismos desde 1960 y sin el sismo de 1985. También revisamos que las cifras básicas coincidieran con las del avance.")
 H2("Etapa 9. Despliegue")
-P("El despliegue pone los resultados en manos de quienes los usarán, en un formato que puedan aprovechar.")
-P("Al tratarse de un proyecto académico, el despliegue se plantea como una propuesta para los stakeholders con tres "
-  "productos ya listos: el cuaderno reproducible, que puede actualizarse cuando la NOAA agregue eventos; una ficha "
-  "técnica de una página para las unidades de Protección Civil de Oaxaca, que recomienda no usar la magnitud como "
-  "criterio único de prioridad, y las figuras en formato editable. Se propone que el sistema estatal de protección "
-  "civil combine la magnitud con un indicador de vulnerabilidad municipal (por ejemplo, tipo de vivienda y densidad "
-  "de población) al priorizar simulacros y revisiones estructurales.")
+P("El despliegue lleva los resultados a quienes los van a usar, en un formato que les sirva.")
+P("Como es un proyecto académico, planteamos el despliegue como una propuesta para los stakeholders, con tres "
+  "productos ya listos. Uno es el cuaderno reproducible, que se puede actualizar cuando la NOAA agregue eventos. Otro, "
+  "una ficha técnica de una página para las unidades de Protección Civil de Oaxaca, que recomienda no usar la "
+  "magnitud como único criterio de prioridad. El último son las figuras en formato editable. Proponemos que el "
+  "sistema estatal de protección civil combine la magnitud con un indicador de vulnerabilidad municipal (por "
+  "ejemplo, tipo de vivienda y densidad de población) al decidir dónde hacer simulacros y revisiones estructurales.")
 H2("Etapa 10. Retroalimentación")
-P("La retroalimentación recoge la experiencia de uso de la solución para refinarla en un nuevo ciclo.")
-P("Se propone revisar la ficha con Protección Civil después de su primer uso y abrir un segundo ciclo con datos de "
-  "exposición y vulnerabilidad del censo y con el catálogo completo del SSN. Así se pasaría de describir la asociación "
-  "a explicar las muertes.")
+P("Se recoge la experiencia de quienes usan la solución para mejorarla en un ciclo nuevo.")
+P("Proponemos revisar la ficha con Protección Civil después de su primer uso y abrir un segundo ciclo con datos de "
+  "exposición y vulnerabilidad del censo y con el catálogo completo del SSN. Con eso se podría pasar de describir la "
+  "asociación a explicar las muertes.")
 
 # =================================================================== RESULTADOS
 H1("Resultados")
-P(f"La base final quedó con {n(C['registros'])} sismos, {n(C['con_muertes'])} de ellos con muertes reportadas, las "
-  f"mismas cifras del avance. Por nivel, {n(C['por_nivel'][RM])} corresponden al resto del mundo y "
-  f"{n(C['por_nivel'][MX])} a México; de estos, {n(C['por_nivel'][OA])} mencionan a Oaxaca en su ubicación. Los "
-  "resultados se presentan por objetivo específico.")
+P(f"La base final quedó con {n(C['registros'])} sismos, {n(C['con_muertes'])} de ellos con muertes reportadas; son "
+  f"las mismas cifras del avance. Del total, {n(C['por_nivel'][RM])} son del resto del mundo y "
+  f"{n(C['por_nivel'][MX])} de México, y de estos, {n(C['por_nivel'][OA])} mencionan a Oaxaca en su ubicación. "
+  "Presentamos los resultados por objetivo específico.")
 
 H2("Objetivo 1. Características de los sismos por nivel geográfico")
 P("La Tabla 2 resume las cuatro variables. En general, los sismos de México y de Oaxaca son más grandes que los del "
-  f"resto del mundo. La mediana de magnitud es {D(MX,'Magnitud','mediana'):.1f} en México y "
-  f"{D(OA,'Magnitud','mediana'):.1f} en Oaxaca, frente a {D(RM,'Magnitud','mediana'):.1f} en el resto del mundo, y el "
-  f"{n(pct_m75_M,1)} % de los sismos mexicanos alcanza magnitud 7.5 o más, contra el {n(pct_m75_R,1)} % del resto. "
-  "Esto concuerda con el origen de los datos, ya que México entra a la base sobre todo por sus grandes sismos de "
-  "subducción, mientras que de otros países entran muchos eventos moderados por los daños que causaron. Los sismos "
-  f"mexicanos también son algo más profundos (mediana de {D(MX,'Profundidad (km)','mediana'):.1f} km en México y "
+  f"resto del mundo: la mediana de magnitud es {D(MX,'Magnitud','mediana'):.1f} en México y "
+  f"{D(OA,'Magnitud','mediana'):.1f} en Oaxaca, contra {D(RM,'Magnitud','mediana'):.1f} en el resto del mundo, y el "
+  f"{n(pct_m75_M,1)} % de los sismos mexicanos llega a magnitud 7.5 o más, frente al {n(pct_m75_R,1)} % del resto. "
+  "Tiene sentido por cómo se armó la base. México entra sobre todo por sus grandes sismos de subducción, mientras "
+  "que de otros países entran muchos sismos moderados por los daños que causaron. Los sismos mexicanos también son "
+  f"algo más profundos (mediana de {D(MX,'Profundidad (km)','mediana'):.1f} km en México y "
   f"{D(OA,'Profundidad (km)','mediana'):.0f} km en Oaxaca, frente a {D(RM,'Profundidad (km)','mediana'):.0f} km).")
 filas = []
 for nivel, et in [(RM, "Resto del mundo"), (MX, "México (total)"), (OA, "Oaxaca")]:
@@ -499,29 +495,29 @@ tabla(2, "Estadísticos descriptivos de magnitud, profundidad, intensidad y muer
       "solo con los sismos que las reportan. DE = desviación estándar; Q1 y Q3 = primer y tercer cuartil; "
       "MMI = intensidad de Mercalli modificada.",
       anchos=[2.6, 2.9, 1.2, 1.3, 1.4, 1.3, 1.1, 1.2, 1.0, 1.6])
-P(f"Las muertes tienen una asimetría extrema en los tres niveles. En el resto del mundo la mediana es de "
+P(f"En los tres niveles las muertes son muy asimétricas. En el resto del mundo la mediana es de "
   f"{D(RM,'Muertes','mediana'):.0f} muertes, pero la media sube a {n(D(RM,'Muertes','media'))} por unos cuantos "
-  f"desastres, el mayor con {n(D(RM,'Muertes','max'))} víctimas. En México la mediana es "
-  f"{D(MX,'Muertes','mediana'):.1f} y la media, {n(D(MX,'Muertes','media'),1)}, arrastrada por el sismo de 1985. "
-  f"En Oaxaca la mediana es {D(OA,'Muertes','mediana'):.0f}; el máximo, {n(oax_max.muertes)} muertes, corresponde al "
-  f"sismo de {int(oax_max.anio)} cerca de Huajuapan de León, de magnitud {oax_max.magnitud}. La proporción de sismos "
-  f"con muertes reportadas también cambia de un nivel a otro: {n(pct[RM],1)} % en el resto del mundo, "
-  f"{n(pct[MX],1)} % en México y {n(pct[OA],1)} % en Oaxaca. La Figura 2 compara las distribuciones en porcentaje "
-  "dentro de cada nivel, de modo que el tamaño tan distinto de los grupos no estorbe la comparación. En la Figura 3, "
-  "los epicentros del resto del mundo dibujan los bordes de placa y los de México y Oaxaca se alinean con la costa del "
-  "Pacífico.")
+  f"desastres; el peor dejó {n(D(RM,'Muertes','max'))} víctimas. En México la mediana es "
+  f"{D(MX,'Muertes','mediana'):.1f} y la media, {n(D(MX,'Muertes','media'),1)}, jalada hacia arriba por el sismo de "
+  f"1985. En Oaxaca la mediana es {D(OA,'Muertes','mediana'):.0f}, y el máximo, {n(oax_max.muertes)} muertes, es el "
+  f"del sismo de {int(oax_max.anio)} cerca de Huajuapan de León, de magnitud {oax_max.magnitud}. La proporción de "
+  f"sismos con muertes reportadas también cambia: {n(pct[RM],1)} % en el resto del mundo, "
+  f"{n(pct[MX],1)} % en México y {n(pct[OA],1)} % en Oaxaca. En la Figura 2 comparamos las distribuciones en "
+  "porcentaje dentro de cada nivel, para que el tamaño tan distinto de los grupos no estorbe. En el mapa de la "
+  "Figura 3, los epicentros del resto del mundo marcan los bordes de placa, y los de México y Oaxaca se alinean con "
+  "la costa del Pacífico.")
 figura(2, "fig02_distribuciones.png", "Distribución de magnitud, profundidad y muertes por nivel geográfico",
        f"{FUENTE} Cada curva suma 100 % dentro de su nivel. Muertes en escala logarítmica; profundidad recortada a 300 km.")
 figura(3, "fig03_mapa_epicentros.png", "Epicentros de los sismos significativos por nivel geográfico, 1900–2021",
        f"{FUENTE} México (otros estados) excluye los {n(C['por_nivel'][OA])} sismos de Oaxaca.")
 
 H2("Objetivo 2. Asociación entre magnitud y muertes")
-P(f"La Tabla 3 y la Figura 4 presentan el resultado central. En el resto del mundo la correlación es positiva, "
+P(f"El resultado central está en la Tabla 3 y la Figura 4. En el resto del mundo la correlación es positiva, "
   f"moderada y significativa (ρ = {r3(sR.rho)}; {fp(sR.p)}; n = {n(sR.n)}), con un intervalo de confianza estrecho "
-  f"({r3(sR.ic95_inf)} a {r3(sR.ic95_sup)}). En México la asociación es más fuerte (ρ = {r3(sM.rho)}; {fp(sM.p)}; "
-  f"n = {int(sM.n)}), aunque el intervalo es amplio ({r3(sM.ic95_inf)} a {r3(sM.ic95_sup)}) porque hay menos casos. "
-  f"En Oaxaca la correlación es débil y no significativa (ρ = {r3(sO.rho)}; {fp(sO.p)}; n = {int(sO.n)}), con un "
-  f"intervalo que va de {r3(sO.ic95_inf)} a {r3(sO.ic95_sup)}. Con solo {int(sO.n)} sismos con muertes, los datos son "
+  f"({r3(sR.ic95_inf)} a {r3(sR.ic95_sup)}). En México es más fuerte (ρ = {r3(sM.rho)}; {fp(sM.p)}; "
+  f"n = {int(sM.n)}), pero como hay menos casos el intervalo sale amplio ({r3(sM.ic95_inf)} a {r3(sM.ic95_sup)}). "
+  f"En Oaxaca la correlación es débil y no significativa (ρ = {r3(sO.rho)}; {fp(sO.p)}; n = {int(sO.n)}), y su "
+  f"intervalo va de {r3(sO.ic95_inf)} a {r3(sO.ic95_sup)}. Con solo {int(sO.n)} sismos con muertes, esos datos son "
   "compatibles tanto con una asociación nula como con una moderada.")
 filas = []
 for var in ["Magnitud", "Profundidad"]:
@@ -536,45 +532,45 @@ tabla(3, "Correlación de Spearman de la magnitud y de la profundidad con el nú
       anchos=[2.4, 3.2, 1.3, 1.5, 3.2, 1.7, 1.6])
 figura(4, "fig04_dispersion_magnitud.png", "Magnitud y número de muertes por nivel geográfico",
        f"{FUENTE} Eje vertical en escala logarítmica. Solo sismos con muertes reportadas.")
-P(f"Los casos de la propia base muestran por qué la relación no es determinista. En 1985, un sismo de magnitud "
-  f"{c85.magnitud} y {c85.profundidad_km:.0f} km de profundidad dejó {n(c85.muertes)} muertes. En 2017, el sismo de "
+P(f"Algunos casos de la base muestran por qué la relación no es determinista. En 1985, un sismo de magnitud "
+  f"{c85.magnitud} y {c85.profundidad_km:.0f} km de profundidad dejó {n(c85.muertes)} muertes. En 2017, el de "
   f"Tehuantepec, de magnitud {c17a.magnitud}, el mayor de la serie mexicana y clasificado en Oaxaca, dejó "
-  f"{int(c17a.muertes)}, mientras que el de Puebla-Morelos, de magnitud {c17b.magnitud}, dejó {int(c17b.muertes)} "
+  f"{int(c17a.muertes)}, y el de Puebla-Morelos, de magnitud {c17b.magnitud}, dejó {int(c17b.muertes)} "
   f"(Tripodis, 2021). Ese mismo año la base registra un sismo de magnitud {c17c.magnitud} en Oaxaca con "
-  f"{int(c17c.muertes)} muertes, que coincide con la réplica de esa magnitud reportada el 23 de septiembre cerca de "
-  "Unión Hidalgo (SSN, 2017a). La diferencia entre los dos grandes eventos de 2017 se explica mejor por la distancia "
-  "al área metropolitana y por el suelo blando de la capital, donde se concentró el daño (Roeslin et al., "
+  f"{int(c17c.muertes)} muertes; coincide con la réplica de esa magnitud que se reportó el 23 de septiembre cerca de "
+  "Unión Hidalgo (SSN, 2017a). La diferencia entre los dos grandes sismos de 2017 se explica mejor por la distancia "
+  "a la zona metropolitana y por el suelo blando de la capital, donde se concentró el daño (Roeslin et al., "
   "2020), que por la magnitud.")
-P("Estos resultados coinciden con la literatura en que la magnitud explica una parte de la variación y deja mucho sin "
-  "explicar. Un ρ de 0.378 en el resto del mundo indica una tendencia entre rangos. Aun así, en la Figura 4 aparecen "
-  "sismos de magnitud 6 con miles de muertes y otros de magnitud 8 con muy pocas, como predicen los modelos que hacen "
-  "depender la mortalidad de la población expuesta y de su vulnerabilidad (Jaiswal y Wald, 2010; He et al., 2021). "
-  "La correlación más alta de México puede deberse a que su serie es más homogénea, pues casi todos sus sismos "
-  "significativos son de subducción en la misma costa y afectan a ciudades de características similares.")
+P("Esto coincide con la literatura: la magnitud explica una parte de la variación y deja mucho sin explicar. Un ρ "
+  "de 0.378 en el resto del mundo indica una tendencia entre rangos, pero en la Figura 4 hay sismos de magnitud 6 "
+  "con miles de muertes y otros de magnitud 8 con muy pocas. Es lo que esperan los modelos en los que la mortalidad "
+  "depende de la población expuesta y de su vulnerabilidad (Jaiswal y Wald, 2010; He et al., 2021). Que la "
+  "correlación de México salga más alta puede deberse a que su serie es más homogénea, ya que casi todos sus sismos "
+  "significativos son de subducción en la misma costa y afectan a ciudades parecidas.")
 
 H2("Objetivo 3. Asociación entre profundidad y muertes")
 P(f"La profundidad no mostró asociación significativa con las muertes en ninguno de los tres niveles (Tabla 3 y "
   f"Figura 5). En el resto del mundo la correlación es prácticamente nula (ρ = {r3(pR.rho)}; {fp(pR.p)}; "
-  f"n = {n(pR.n)}); en México, débil y positiva (ρ = {r3(pM.rho)}; {fp(pM.p)}; n = {int(pM.n)}), y en Oaxaca, "
-  f"moderada pero no significativa (ρ = {r3(pO.rho)}; {fp(pO.p)}; n = {int(pO.n)}). La mayoría de los sismos mortales "
-  "ocurre entre 10 y 60 km de profundidad, el intervalo propio de los sismos corticales y de subducción, así que la "
-  "variable tiene poco recorrido para diferenciar los saldos.")
+  f"n = {n(pR.n)}); en México es débil y positiva (ρ = {r3(pM.rho)}; {fp(pM.p)}; n = {int(pM.n)}), y en Oaxaca, "
+  f"moderada pero no significativa (ρ = {r3(pO.rho)}; {fp(pO.p)}; n = {int(pO.n)}). La mayoría de los sismos "
+  "mortales ocurre entre 10 y 60 km de profundidad, que es el rango típico de los sismos corticales y de subducción. "
+  "Como la variable cambia poco, casi no sirve para distinguir los saldos.")
 figura(5, "fig05_dispersion_profundidad.png", "Profundidad focal y número de muertes por nivel geográfico",
        f"{FUENTE} Eje vertical logarítmico; eje horizontal lineal hasta 10 km y logarítmico después, para que se "
        "vean los sismos someros y los profundos.")
-P("Conviene leer este resultado con cautela. La profundidad influye en la intensidad con que se siente un sismo en "
-  "superficie, pero su efecto se mezcla con la distancia horizontal a la población, dato que la base no contiene. "
-  "Las profundidades de la base pueden, además, diferir de las que reportan las agencias nacionales. Para el sismo del "
-  f"19 de septiembre de 2017 la base registra {c17b.profundidad_km:.0f} km, y el reporte del SSN indica 57 km "
+P("Este resultado hay que tomarlo con cuidado. La profundidad influye en qué tan fuerte se siente un sismo en la "
+  "superficie, pero su efecto se mezcla con la distancia horizontal a la población, y ese dato no viene en la base. "
+  "Además, las profundidades de la base pueden no coincidir con las de las agencias nacionales: para el sismo del "
+  f"19 de septiembre de 2017 la base registra {c17b.profundidad_km:.0f} km, y el reporte del SSN, 57 km "
   "(SSN, 2017b). Esa incertidumbre de medición también debilita cualquier correlación.")
 
 H2("Objetivo 4. Muertes por categoría de magnitud y nivel")
-P(f"En los tres niveles, la mediana de muertes aumenta con la categoría de magnitud (Tabla 4 y Figura 6). En el resto "
+P(f"En los tres niveles, la mediana de muertes sube con la categoría de magnitud (Tabla 4 y Figura 6). En el resto "
   f"del mundo pasa de {M(RM,'< 6.0').mediana:.0f} muertes en los sismos menores de 6.0 a {M(RM,'6.0 a 6.9').mediana:.0f}, "
-  f"{M(RM,'7.0 a 7.9').mediana:.0f} y {M(RM,'≥ 8.0').mediana:.0f} en las categorías siguientes. México sigue un patrón "
-  f"parecido ({M(MX,'6.0 a 6.9').mediana:g}, {M(MX,'7.0 a 7.9').mediana:g} y {M(MX,'≥ 8.0').mediana:g}), aunque no "
+  f"{M(RM,'7.0 a 7.9').mediana:.0f} y {M(RM,'≥ 8.0').mediana:.0f} en las categorías siguientes. México va por el mismo "
+  f"camino ({M(MX,'6.0 a 6.9').mediana:g}, {M(MX,'7.0 a 7.9').mediana:g} y {M(MX,'≥ 8.0').mediana:g}), aunque no "
   "tiene sismos menores de 6.0 con muertes reportadas. Oaxaca solo tiene sismos con muertes en tres categorías, y "
-  f"la de 8.0 o más contiene un único evento, el de 2017.")
+  f"en la de 8.0 o más hay un único evento, el de 2017.")
 filas = []
 for cat in ["< 6.0", "6.0 a 6.9", "7.0 a 7.9", "≥ 8.0"]:
     fila = [cat]
@@ -593,13 +589,13 @@ tabla(4, "Mediana de muertes por categoría de magnitud y nivel geográfico",
 figura(6, "fig06_cajas_categoria.png", "Distribución de muertes por categoría de magnitud: resto del mundo y México",
        f"{FUENTE} Eje vertical logarítmico. La línea negra es la mediana; los puntos son valores atípicos según el "
        "criterio de 1.5 veces el rango intercuartílico. Oaxaca se omite por su tamaño de muestra.")
-P(f"La prueba de Kruskal-Wallis encontró diferencias significativas entre categorías en el resto del mundo "
+P(f"Kruskal-Wallis encontró diferencias significativas entre categorías en el resto del mundo "
   f"(H = {kR.H:.2f}; gl = {int(kR.gl)}; {fp(kR.p)}; ε² = {kR.epsilon2:.3f}) y en México (H = {kM.H:.2f}; "
-  f"gl = {int(kM.gl)}; {fp(kM.p)}; ε² = {kM.epsilon2:.3f}); en este último se usaron las tres categorías con al menos "
-  "cinco casos (Tabla 5). En Oaxaca no se aplicó, porque solo la categoría de 7.0 a 7.9 llega a ese mínimo. Según "
-  "las comparaciones de Dunn con corrección de Bonferroni, en el resto del mundo todas las categorías difieren entre "
-  "sí, salvo la de 7.0 a 7.9 frente a la de 8.0 o más "
-  f"(p = {DU(RM,'7.0 a 7.9 vs ≥ 8.0').p_bonferroni:.3f}); en México solo difieren los sismos de 6.0 a 6.9 frente a los "
+  f"gl = {int(kM.gl)}; {fp(kM.p)}; ε² = {kM.epsilon2:.3f}). En México usamos las tres categorías con al menos "
+  "cinco casos (Tabla 5). En Oaxaca no la aplicamos, porque solo la categoría de 7.0 a 7.9 llega a ese mínimo. Las "
+  "comparaciones de Dunn con corrección de Bonferroni muestran que en el resto del mundo todas las categorías "
+  "difieren entre sí, menos la de 7.0 a 7.9 frente a la de 8.0 o más "
+  f"(p = {DU(RM,'7.0 a 7.9 vs ≥ 8.0').p_bonferroni:.3f}). En México solo difieren los sismos de 6.0 a 6.9 frente a los "
   f"de 8.0 o más (p = {DU(MX,'6.0 a 6.9 vs ≥ 8.0').p_bonferroni:.3f}).")
 filas = []
 for nivel in [RM, MX, OA]:
@@ -615,59 +611,60 @@ tabla(5, "Prueba de Kruskal-Wallis de las muertes entre categorías de magnitud 
       "Nota: Elaboración propia con información de Tripodis (2021). Entran las categorías con al menos cinco sismos con "
       "muertes. ε² = H/(n − 1). Los valores p de cada par de Dunn están en el cuaderno de análisis.",
       anchos=[2.6, 3.6, 1.2, 1.9, 1.5, 1.2, 3.0])
-P("Entre niveles, en cambio, no hubo diferencias. Con los grupos excluyentes (resto del mundo, México sin Oaxaca y "
-  f"Oaxaca), las muertes no difieren de forma significativa (H = {kw_all.H:.2f}; {fp(kw_all.p)}), ni siquiera al "
-  "comparar solo los sismos de 7.0 a 7.9, la categoría con casos suficientes en los tres grupos "
+P("Entre niveles, en cambio, no encontramos diferencias. Con los grupos excluyentes (resto del mundo, México sin "
+  f"Oaxaca y Oaxaca), las muertes no difieren de forma significativa (H = {kw_all.H:.2f}; {fp(kw_all.p)}), ni "
+  "siquiera si comparamos solo los sismos de 7.0 a 7.9, la categoría con casos suficientes en los tres grupos "
   f"(H = {kw_7.H:.2f}; {fp(kw_7.p)}; medianas de {kw_7['mediana_Resto del mundo']:g}, "
-  f"{kw_7['mediana_México (otros estados)']:g} y {kw_7['mediana_Oaxaca']:g}). La Figura 7 resume el patrón. Las "
-  "medianas crecen con la magnitud en los tres niveles y, en las categorías intermedias, las de México y Oaxaca "
-  "quedan por debajo de las del resto del mundo, sin que esa diferencia alcance significancia.")
+  f"{kw_7['mediana_México (otros estados)']:g} y {kw_7['mediana_Oaxaca']:g}). La Figura 7 resume el patrón: las "
+  "medianas crecen con la magnitud en los tres niveles, y en las categorías intermedias las de México y Oaxaca "
+  "quedan por debajo de las del resto del mundo, aunque esa diferencia no llega a ser significativa.")
 figura(7, "fig07_medianas_categoria.png", "Mediana de muertes por categoría de magnitud y nivel geográfico",
        f"{FUENTE} Eje vertical logarítmico; dentro de cada barra se indica el número de sismos con muertes. Las barras "
        "con n pequeño (por ejemplo, Oaxaca en 8.0 o más, n = 1) no deben interpretarse como tendencia.")
 
 H2("Evaluación de la robustez")
-P("El análisis de sensibilidad confirmó que las conclusiones son estables. Si se hubiera conservado el "
+P("El análisis de sensibilidad mostró que las conclusiones se sostienen. Si hubiéramos dejado el "
   f"registro del Chichón, la correlación de México bajaría de {r3(sM.rho)} a {r3(SE('Con el registro del Chichón', MX).rho)}; "
-  "excluirlo era necesario para no mezclar muertes volcánicas con sísmicas. Con los sismos desde 1960, las "
-  f"correlaciones bajan ligeramente (ρ = {r3(SE('Desde 1960', RM).rho)} en el "
+  "había que excluirlo para no mezclar muertes volcánicas con sísmicas. Con los sismos desde 1960, las "
+  f"correlaciones bajan un poco (ρ = {r3(SE('Desde 1960', RM).rho)} en el "
   f"resto del mundo y {r3(SE('Desde 1960', MX).rho)} en México, ambas con {fp(max(SE('Desde 1960', RM).p, SE('Desde 1960', MX).p)).replace('p = ', 'p ≤ ')}), "
-  f"y Oaxaca sigue sin asociación significativa (ρ = {r3(SE('Desde 1960', OA).rho)}; {fp(SE('Desde 1960', OA).p)}). Excluir el sismo de 1985 apenas mueve la "
+  f"y Oaxaca sigue sin asociación significativa (ρ = {r3(SE('Desde 1960', OA).rho)}; {fp(SE('Desde 1960', OA).p)}). Quitar el sismo de 1985 casi no mueve la "
   f"correlación de México (ρ = {r3(SE('Sin México 1985', MX).rho)}).")
 H2("Aportaciones y limitaciones")
-P("La principal aportación del estudio es mostrar, con una base pública y un procedimiento reproducible, que la "
-  "regla «a mayor magnitud, más muertes» se cumple en promedio a escala mundial y nacional, pero pierde capacidad "
-  "explicativa en la escala estatal, que es donde se planifica la prevención. Para Oaxaca, el estado con más sismos "
-  "del país, el hallazgo sugiere que la prevención no debe esperar a los grandes eventos, porque sismos de magnitud "
-  "intermedia han causado allí saldos comparables o mayores.")
-P("El estudio tiene varias limitaciones. La base solo contiene sismos significativos, lo que sesga la muestra hacia "
-  f"eventos con consecuencias y deja fuera los sismos sin daños. El {n(falt['muertes'],1)} % de los registros no "
-  "reporta muertes, y esos vacíos no pueden tomarse como ceros. Oaxaca tiene solo 14 sismos con muertes, lo que "
-  "limita la potencia de cualquier prueba. Faltan variables de exposición y de vulnerabilidad (población cercana, "
-  "tipo de vivienda, nivel de desarrollo), que la literatura identifica como determinantes (Kahn, 2005; "
-  "Wyss et al., 2024), y el registro de víctimas anterior a 1927 es incompleto (Wyss et al., 2023). Por último, la "
-  "asignación de un sismo a Oaxaca se basó en el texto de la ubicación, así que un evento que afectó a varios "
-  "estados cuenta en ese nivel si lo menciona.")
+P("Lo que aporta el estudio es mostrar, con una base pública y un procedimiento que se puede repetir, que la regla "
+  "«a mayor magnitud, más muertes» se cumple en promedio a escala mundial y nacional, pero explica menos en la "
+  "escala estatal, que es donde se planea la prevención. Para Oaxaca, el estado con más sismos del país, esto "
+  "sugiere que la prevención no debe esperar a los grandes eventos, porque allí sismos de magnitud intermedia han "
+  "dejado saldos comparables o mayores.")
+P("El estudio tiene varias limitaciones. La base solo trae sismos significativos, así que la muestra está cargada "
+  "hacia eventos con consecuencias y deja fuera los sismos sin daños. El "
+  f"{n(falt['muertes'],1)} % de los registros no reporta muertes, y esos vacíos no se pueden tomar como ceros. "
+  "Oaxaca tiene solo 14 sismos con muertes, lo que le quita potencia a cualquier prueba. Faltan variables de "
+  "exposición y de vulnerabilidad (población cercana, tipo de vivienda, nivel de desarrollo), que la literatura "
+  "señala como determinantes (Kahn, 2005; Wyss et al., 2024), y el registro de víctimas anterior a 1927 está "
+  "incompleto (Wyss et al., 2023). Por último, asignamos los sismos a Oaxaca según el texto de la ubicación, así "
+  "que un evento que afectó a varios estados cuenta en ese nivel si menciona a Oaxaca.")
 
 # =================================================================== CONCLUSIONES
 H1("Conclusiones")
-P("La respuesta a la pregunta general es afirmativa, con matices. La magnitud de un sismo y el número de muertes que "
-  "provoca tienen una relación positiva y significativa en el resto del mundo y en México, más fuerte en "
-  f"México (ρ = {r3(sM.rho)}) que en el resto del mundo (ρ = {r3(sR.rho)}). En Oaxaca no se observa esa relación "
-  f"(ρ = {r3(sO.rho)}; {fp(sO.p)}), aunque con tan pocos casos no puede afirmarse que sea nula. La profundidad no "
-  "mostró asociación con las muertes en ningún nivel. Las muertes sí difieren entre categorías de magnitud en el "
-  "resto del mundo y en México, pero no entre niveles geográficos.")
-P("Los hallazgos indican que la magnitud es un buen punto de partida para estimar la gravedad de un sismo y un mal "
-  "criterio único para decidir dónde prevenir. Como muestran los dos sismos de septiembre de 2017, la ubicación, el "
-  "suelo y las construcciones pueden pesar más que la energía liberada. A los stakeholders se les recomienda combinar "
-  "la magnitud con indicadores de exposición y vulnerabilidad al priorizar acciones, en especial en Oaxaca.")
-P("El estudio está limitado por el sesgo de la base hacia sismos significativos, por los faltantes, por el tamaño de "
-  "muestra de Oaxaca y por la ausencia de variables de vulnerabilidad. Para trabajos futuros se proponen tres líneas. "
-  "La primera es incorporar datos del censo de población y vivienda y de exposición por municipio, para explicar las "
-  "diferencias en mortalidad y no solo describirlas. La segunda, usar el catálogo completo del SSN para trabajar con "
-  "todos los sismos de Oaxaca y no solo con los significativos. La tercera, repetir el análisis por periodos para "
-  "evaluar si la mortalidad por sismo ha disminuido en México después de las reformas de construcción posteriores a "
-  "1985, como sugiere la experiencia internacional.")
+P("La respuesta a la pregunta general es sí, con matices. La magnitud de un sismo y el número de muertes que "
+  "provoca tienen una relación positiva y significativa en el resto del mundo y en México, y es más fuerte en "
+  f"México (ρ = {r3(sM.rho)}) que en el resto del mundo (ρ = {r3(sR.rho)}). En Oaxaca no se observa "
+  f"(ρ = {r3(sO.rho)}; {fp(sO.p)}), aunque con tan pocos casos no podemos afirmar que sea nula. La profundidad no se "
+  "asoció con las muertes en ningún nivel. Las muertes sí cambian entre categorías de magnitud en el resto del "
+  "mundo y en México, pero no entre niveles geográficos.")
+P("Para nosotros, la magnitud es un buen punto de partida para estimar qué tan grave puede ser un sismo y un mal "
+  "criterio único para decidir dónde prevenir. Los dos sismos de septiembre de 2017 lo muestran: la ubicación, el "
+  "suelo y las construcciones pueden pesar más que la energía liberada. Por eso recomendamos a los stakeholders "
+  "combinar la magnitud con indicadores de exposición y vulnerabilidad cuando prioricen acciones, sobre todo en "
+  "Oaxaca.")
+P("El estudio está limitado por el sesgo de la base hacia sismos significativos, por los faltantes, por la muestra "
+  "pequeña de Oaxaca y por la falta de variables de vulnerabilidad. Para trabajos futuros proponemos tres líneas. "
+  "Primero, sumar datos del censo de población y vivienda y de exposición por municipio, para explicar las "
+  "diferencias en mortalidad y no solo describirlas. Segundo, usar el catálogo completo del SSN y trabajar con "
+  "todos los sismos de Oaxaca, no solo con los significativos. Tercero, repetir el análisis por periodos para ver "
+  "si la mortalidad por sismo bajó en México después de las reformas de construcción posteriores a 1985, como "
+  "sugiere la experiencia internacional.")
 
 # =================================================================== REFERENCIAS
 H1("Referencias")
@@ -701,21 +698,20 @@ for ref in REFS:
 # =================================================================== REPORTE DE USO DE IA
 H1("Reporte de uso de IA")
 P("En este proyecto se usó una sola herramienta de inteligencia artificial: Claude, el modelo de Anthropic, a través "
-  "de Claude Code. Claude escribió y ejecutó el código de Python del análisis en el cuaderno "
-  "Analisis_Final_Sismos.ipynb, que reutiliza la limpieza aprobada y hecha por el equipo en el avance e incluye "
-  "estadísticos descriptivos, Spearman, Kruskal-Wallis, Dunn y el análisis de sensibilidad. También generó las "
-  "figuras, buscó fuentes, comprobó cada referencia y redactó este documento, las diapositivas y una guía de "
+  "de Claude Code. Claude escribió y ejecutó el código de Python del análisis (descriptivos, Spearman, "
+  "Kruskal-Wallis, Dunn y sensibilidad) en el cuaderno Analisis_Final_Sismos.ipynb, que reutiliza la limpieza hecha "
+  "por el equipo en el avance. También generó las figuras, buscó fuentes y redactó este documento, las diapositivas y una guía de "
   "exposición. Se usó en las etapas de enfoque analítico, comprensión de datos, preparación (solo al reutilizar el "
   "código ya aprobado), modelado, evaluación y despliegue, y en la revisión de literatura. La pregunta de "
   "investigación, los objetivos, la operacionalización, la base de datos y la limpieza vienen del protocolo y del "
   "avance del equipo, de noviembre de 2026; el equipo decidió también la extensión y la autoría.")
-P("Lo generado se verificó así. El cuaderno se re-ejecutó de principio a fin sin errores, y una comprobación "
+P("Lo generado se verificó así. El cuaderno se re-ejecutó completo sin errores, y una comprobación "
   "automática confirmó 3,482 registros y 1,348 con muertes, iguales al avance. Las 19 referencias se comprobaron una "
   "por una (DOI que resuelve, o página o PDF leídos, con autor, año y título cotejados); el registro está en "
   "fuentes_verificadas.md y se descartaron 5 fuentes que no pudieron comprobarse. Varios scripts cotejaron cada cifra "
   "del texto con las tablas del análisis y que citas y referencias cuadren una a una. Se midió el solapamiento de "
-  "frases con documentos previos del equipo (1.24 %). Miguel Ángel Martínez Tlapa revisó los archivos finales "
-  "en Word y PowerPoint.")
+  "frases con documentos previos del equipo (1.20 %). Miguel Ángel Martínez Tlapa revisó los archivos finales "
+  "y, a petición suya, Claude también revisó el estilo del texto y de las diapositivas, sin cambiar cifras ni citas.")
 
 # =================================================================== ANEXO
 H1("Anexo")

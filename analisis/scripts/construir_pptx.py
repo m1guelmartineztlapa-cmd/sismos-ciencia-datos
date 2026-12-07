@@ -108,11 +108,11 @@ caja(sl, Cm(2), Cm(8.9), Cm(30), Cm(5.2),
 caja(sl, Cm(2), Cm(14.6), Cm(30), Cm(2.6),
      ["Introducción a la Ciencia de Datos · Equipo 5", "Docente: Cecilia Cruz López · Diciembre de 2026"],
      size=20, color=FONDO)
-notas(sl, "Buenos días. Somos el Equipo 5 y presentamos nuestro proyecto final de Introducción a la Ciencia de Datos. "
-          "Nos preguntamos algo que parece obvio: si un sismo más fuerte siempre deja más muertes. Para responderlo "
-          "analizamos 122 años de sismos significativos, de 1900 a 2021, y comparamos tres escalas: el resto del mundo, "
-          "México y Oaxaca, el estado que más tiembla del país. Les vamos a contar el problema, cómo aplicamos la "
-          "metodología de IBM, qué encontramos y qué recomendamos. Cada integrante presentará una parte.")
+notas(sl, "Buenos días. Somos el Equipo 5 y este es nuestro proyecto final de Introducción a la Ciencia de Datos. "
+          "La pregunta suena obvia: ¿un sismo más fuerte siempre deja más muertes? Para contestarla revisamos 122 años "
+          "de sismos significativos, de 1900 a 2021, en tres escalas: el resto del mundo, México y Oaxaca, que es el "
+          "estado que más tiembla. Primero va el problema, luego cómo usamos la metodología de IBM, después lo que "
+          "encontramos y al final lo que recomendamos. Cada integrante presenta una parte.")
 
 # 2. Contexto ------------------------------------------------------------------------------------
 sl = base("Del mundo a Oaxaca", 2, "Introducción")
@@ -125,11 +125,11 @@ for i, (num, txt, col) in enumerate(datos):
     caja(sl, x + Cm(0.5), Cm(6.0), Cm(8.6), Cm(3), num, size=60, bold=True, color=col)
     caja(sl, x + Cm(0.5), Cm(9.4), Cm(8.6), Cm(3.6), txt, size=26, color=TINTA)
 fuente(sl, "Fuentes: USGS (s.f.); Tripodis (2021); N+ (2026).")
-notas(sl, "Empezamos con el contexto, de lo global a lo local. Cerca del 90 por ciento de los sismos del mundo ocurre en "
-          "el Cinturón de Fuego del Pacífico, según el Servicio Geológico de Estados Unidos. México está dentro de esa "
-          f"franja: el sismo de 1985 dejó {int(c85.muertes):,} muertes según la base que usamos. Y dentro del país, Oaxaca "
-          "concentra cerca de uno de cada cuatro sismos, según los mapas del Servicio Sismológico Nacional que reporta N+. "
-          "Por eso elegimos estas tres escalas: lo que vale para el mundo no necesariamente vale para Oaxaca.")
+notas(sl, "Vamos de lo global a lo local. Según el Servicio Geológico de Estados Unidos, cerca del 90 por ciento de los "
+          "sismos del mundo ocurre en el Cinturón de Fuego del Pacífico. México está dentro de esa franja, y el sismo "
+          f"de 1985 dejó {int(c85.muertes):,} muertes según la base que usamos. Dentro del país, Oaxaca tiene cerca de "
+          "uno de cada cuatro sismos, de acuerdo con los mapas del Servicio Sismológico Nacional que publicó N+. Por eso "
+          "trabajamos con tres escalas: lo que pasa en el mundo no tiene por qué repetirse en Oaxaca.")
 
 # 3. Problema y negocio ---------------------------------------------------------------------------
 sl = base("Más magnitud no siempre es más muertes", 3, "Problema y negocio")
@@ -144,12 +144,12 @@ caja(sl, Cm(22.4), Cm(4.8), Cm(10), Cm(6.8),
      [[("Decisión", {"bold": True, "color": AZUL})],
       [("¿Basta la magnitud para priorizar?", {"size": 28})]], size=24, fill=AZUL_CLARO)
 fuente(sl, "Fuentes: Tripodis (2021); SSN (2017a, 2017b).")
-notas(sl, "Este es el problema. En septiembre de 2017 hubo dos sismos muy cercanos en el tiempo. El del día 7, en el "
-          f"golfo de Tehuantepec, fue de magnitud {c17a.magnitud} y dejó {int(c17a.muertes)} muertes. El del 19, de magnitud "
-          f"{c17b.magnitud}, cerca de la Ciudad de México, dejó {int(c17b.muertes)}. El más pequeño causó casi cuatro veces "
-          "más víctimas. Sin embargo, la magnitud es la primera cifra que se comunica y la que más pesa en la percepción "
-          "del peligro. Nuestro negocio es la gestión del riesgo sísmico, y la decisión que queremos apoyar es si la "
-          "magnitud basta para decidir dónde prevenir o si hacen falta más indicadores.")
+notas(sl, "Aquí está el problema. En septiembre de 2017 hubo dos sismos con doce días de diferencia. El del 7, en el "
+          f"golfo de Tehuantepec, fue de magnitud {c17a.magnitud} y dejó {int(c17a.muertes)} muertes. El del 19, de "
+          f"magnitud {c17b.magnitud}, cerca de la Ciudad de México, dejó {int(c17b.muertes)}. El más chico causó casi "
+          "cuatro veces más víctimas. Aun así, la magnitud es el primer dato que se anuncia y el que más pesa cuando "
+          "pensamos en el peligro. Nuestro negocio es la gestión del riesgo sísmico, y la decisión que queremos apoyar "
+          "es si la magnitud alcanza para decidir dónde prevenir o si hacen falta más indicadores.")
 
 # 4. Stakeholders ----------------------------------------------------------------------------------
 sl = base("¿A quién le sirve la respuesta?", 4, "Stakeholders")
@@ -160,11 +160,11 @@ for i, (q, interes) in enumerate(sth):
     caja(sl, x, y, Cm(14.8), Cm(5.4), "", fill=GRIS)
     caja(sl, x + Cm(0.5), y + Cm(0.6), Cm(13.8), Cm(1.6), q, size=28, bold=True, color=AZUL)
     caja(sl, x + Cm(0.5), y + Cm(2.6), Cm(13.8), Cm(2.4), interes, size=26)
-notas(sl, "Identificamos cuatro grupos de interés. Protección Civil y los gobiernos necesitan criterios para repartir "
-          "recursos limitados de prevención. Al Servicio Sismológico Nacional le interesa que la magnitud que publica se "
-          "interprete con su alcance real y no como una predicción de daños. La población de Oaxaca y de México necesita "
-          "no confiarse cuando se anuncia un sismo moderado. Y las constructoras y aseguradoras requieren saber qué "
-          "factores explican las pérdidas para definir normas de diseño, refuerzos y primas.")
+notas(sl, "La respuesta le sirve a cuatro grupos. Protección Civil y los gobiernos necesitan criterios para repartir "
+          "un presupuesto de prevención que no alcanza para todo. Al Servicio Sismológico Nacional le conviene que la "
+          "magnitud que publica se entienda bien, y no como una predicción de daños. La población de Oaxaca y de México "
+          "no debería confiarse cuando se anuncia un sismo moderado. Y a las constructoras y aseguradoras les sirve "
+          "saber qué explica las pérdidas, para ajustar normas de diseño, refuerzos y primas.")
 
 # 5. Objetivos ----------------------------------------------------------------------------------------
 sl = base("Objetivos", 5, "Objetivos")
@@ -177,11 +177,11 @@ for i, t in enumerate(objs):
     caja(sl, x, Cm(8.2), Cm(7.2), Cm(5.6), "", fill=GRIS)
     caja(sl, x + Cm(0.4), Cm(8.6), Cm(6.4), Cm(2.2), str(i + 1), size=54, bold=True, color=AZUL)
     caja(sl, x + Cm(0.4), Cm(11.0), Cm(6.4), Cm(2.6), t, size=26, bold=True)
-notas(sl, "Nuestro objetivo general es analizar la relación entre la magnitud de los sismos significativos y el número "
-          "de muertes, comparando el resto del mundo, México y Oaxaca entre 1900 y 2021. Lo dividimos en cuatro objetivos "
-          "específicos: primero, describir magnitud, profundidad, intensidad y muertes en cada nivel; segundo, medir la "
-          "asociación entre magnitud y muertes con la correlación de Spearman; tercero, ver si la profundidad se relaciona "
-          "con las muertes; y cuarto, comparar las muertes entre categorías de magnitud con la prueba de Kruskal-Wallis.")
+notas(sl, "El objetivo general es analizar la relación entre la magnitud de los sismos significativos y el número de "
+          "muertes, comparando el resto del mundo, México y Oaxaca entre 1900 y 2021. Lo partimos en cuatro objetivos. "
+          "Uno: describir magnitud, profundidad, intensidad y muertes en cada nivel. Dos: medir la asociación entre "
+          "magnitud y muertes con la correlación de Spearman. Tres: ver si la profundidad tiene que ver con las "
+          "muertes. Y cuatro: comparar las muertes entre categorías de magnitud con la prueba de Kruskal-Wallis.")
 
 # 6. IBM ciclo -----------------------------------------------------------------------------------------
 sl = base("Metodología fundamental de IBM", 6, "Metodología")
@@ -190,12 +190,12 @@ caja(sl, Cm(21.5), Cm(6.0), Cm(10.6), Cm(6),
      [[("10 etapas", {"bold": True, "color": AZUL, "size": 30})], [("Cíclica: volvimos atrás cuando un dato lo exigió", {})]],
      size=26)
 fuente(sl, "Fuente: elaboración propia con información de Rollins (2015).")
-notas(sl, "Seguimos la metodología fundamental de ciencia de datos de IBM, propuesta por John Rollins en 2015. Tiene diez "
-          "etapas que van de entender el problema a usar y mejorar la solución. En azul están las de definición del "
-          "problema; en verde, las de datos; en naranja, modelado y evaluación; y en morado, despliegue y "
-          "retroalimentación. Lo importante es que es un ciclo: por ejemplo, al explorar los datos encontramos un "
-          "registro raro de Chiapas y tuvimos que regresar a la preparación para corregirlo. En las dos siguientes "
-          "diapositivas explicamos cómo aplicamos cada etapa.")
+notas(sl, "Usamos la metodología fundamental de ciencia de datos de IBM, que propuso John Rollins en 2015. Son diez "
+          "etapas, desde entender el problema hasta usar y mejorar la solución. En azul están las de definir el "
+          "problema; en verde, las de datos; en naranja, modelado y evaluación, y en morado, despliegue y "
+          "retroalimentación. Funciona como un ciclo. Por ejemplo, al explorar los datos apareció un registro raro de "
+          "Chiapas y tuvimos que regresar a la preparación para corregirlo. En las dos diapositivas que siguen "
+          "contamos cómo aplicamos cada etapa.")
 
 # 7. IBM etapas 1-5 -----------------------------------------------------------------------------------
 def etapas(titulo, num, filas, nota_txt):
@@ -211,20 +211,20 @@ etapas("De la pregunta a los datos", 7,
        [("1. Negocio", "Priorizar la prevención"), ("2. Enfoque", "Asociación, no predicción"),
         ("3. Requisitos", "Magnitud, profundidad, muertes"), ("4. Recolección", "Kaggle ← NOAA"),
         ("5. Comprensión", "61 % sin muertes reportadas")],
-       "En la comprensión del negocio definimos el problema y la decisión de prevención. En el enfoque analítico "
+       "En la comprensión del negocio definimos el problema y la decisión de prevención. Para el enfoque analítico "
        "elegimos correlación y comparación, no un modelo predictivo, porque la pregunta es de asociación y la base no "
-       "trae datos de vulnerabilidad. Los requisitos fueron magnitud, profundidad, intensidad, muertes, año y ubicación. "
-       "Recolectamos el archivo de Kaggle de Tripodis, que viene de la base de sismos significativos de la NOAA. Y al "
-       "explorarlo vimos que el 61 por ciento de los registros no reporta muertes, lo cual no equivale a cero muertes; es clave para todo lo que sigue.")
+       "trae datos de vulnerabilidad. Pedimos magnitud, profundidad, intensidad, muertes, año y ubicación. Los datos "
+       "salieron del archivo de Tripodis en Kaggle, que viene de la base de sismos significativos de la NOAA. Al "
+       "explorarlo vimos que el 61 por ciento de los registros no reporta muertes. Eso no quiere decir cero muertes, y lo tuvimos en cuenta en todo lo demás.")
 etapas("Del análisis a la propuesta", 8,
        [("6. Preparación", "4,483 → 3,482 sismos"), ("7. Modelado", "Spearman, Kruskal-Wallis y Dunn"),
         ("8. Evaluación", "Significancia y sensibilidad"), ("9. Despliegue", "Ficha para Protección Civil"),
         ("10. Retroalimentación", "Ciclo con vulnerabilidad")],
-       "En la preparación limpiamos la base, como verán en la siguiente diapositiva. En el modelado usamos pruebas no "
-       "paramétricas porque las muertes son muy asimétricas: Spearman, Kruskal-Wallis y la prueba de Dunn. En la "
-       "evaluación revisamos la significancia, exigimos al menos cinco casos por categoría y probamos escenarios de "
-       "sensibilidad. Como despliegue proponemos una ficha técnica para Protección Civil de Oaxaca y el cuaderno "
-       "reproducible. Y en retroalimentación, un segundo ciclo que agregue datos de vulnerabilidad del censo.")
+       "En la preparación limpiamos la base; lo verán en la siguiente diapositiva. Para modelar usamos pruebas no "
+       "paramétricas, porque en las muertes unos pocos casos enormes jalan todo: Spearman, Kruskal-Wallis y Dunn. En "
+       "la evaluación revisamos la significancia, pedimos al menos cinco casos por categoría y probamos varios "
+       "escenarios de sensibilidad. Como despliegue proponemos una ficha técnica para Protección Civil de Oaxaca y el "
+       "cuaderno reproducible. Para la retroalimentación, un segundo ciclo con datos de vulnerabilidad del censo.")
 
 # 9. Datos y limpieza ---------------------------------------------------------------------------------
 sl = base("Datos y limpieza", 9, "Preparación de datos")
@@ -240,12 +240,12 @@ caja(sl, Cm(1.6), Cm(10.6), Cm(30.5), Cm(4.4),
      [[("Excluido: ", {"bold": True, "color": NARANJA}), ("Chiapas 1982 (volcán Chichón).", {})],
       [("Faltantes: ", {"bold": True, "color": AZUL}), ("vacío ≠ cero.", {})]], size=26)
 fuente(sl, "Fuentes: Tripodis (2021); Tilling (2009).")
-notas(sl, "Partimos de 4,483 registros. Quitamos un duplicado y nos quedamos con los sismos desde 1900, cuando ya hay "
-          "sismógrafos: quedaron 3,483. Luego excluimos un registro de Chiapas de 1982 con magnitud 3.5 y 1,879 muertes, "
-          "porque esas muertes fueron de la erupción del volcán Chichón, no del sismo, según Tilling. La base final tiene "
-          f"{C['registros']:,} sismos y {C['con_muertes']:,} reportan muertes: {C['por_nivel'][RM]:,} del resto del mundo, "
-          f"{C['por_nivel'][MX]} de México y {C['por_nivel'][OA]} de Oaxaca. Las muertes vacías no se rellenaron con cero, "
-          "porque vacío significa que no se reportó.")
+notas(sl, "Empezamos con 4,483 registros. Quitamos un duplicado y nos quedamos con los sismos desde 1900, cuando ya "
+          "había sismógrafos: quedaron 3,483. Después sacamos un registro de Chiapas de 1982 con magnitud 3.5 y 1,879 "
+          "muertes, porque según Tilling esas muertes fueron por la erupción del volcán Chichón, no por el sismo. La "
+          f"base final tiene {C['registros']:,} sismos y {C['con_muertes']:,} reportan muertes: {C['por_nivel'][RM]:,} del "
+          f"resto del mundo, {C['por_nivel'][MX]} de México y {C['por_nivel'][OA]} de Oaxaca. Las muertes vacías no "
+          "las llenamos con cero, porque vacío quiere decir que no se reportó.")
 
 # 10. Resultado 1 -------------------------------------------------------------------------------------
 def resultado(num, titulo, archivo, frase, nota_txt, seccion):
@@ -263,37 +263,37 @@ def resultado(num, titulo, archivo, frase, nota_txt, seccion):
 
 resultado(10, "Objetivo 1: México y Oaxaca tienen sismos más grandes", "fig03_mapa_epicentros.png",
           [("Mediana de magnitud: ", {"bold": True, "color": AZUL}), (f"mundo {Dm(RM):.1f} · México {Dm(MX):.1f} · Oaxaca {Dm(OA):.1f}", {})],
-          f"Este es el primer objetivo. El mapa muestra los {C['registros']:,} epicentros: los del resto del mundo dibujan "
-          "los bordes de las placas, y los de México y Oaxaca se alinean con la costa del Pacífico. La mediana de "
-          f"magnitud es {Dm(RM):.1f} en el resto del mundo, {Dm(MX):.1f} en México y {Dm(OA):.1f} en Oaxaca: los sismos "
-          "mexicanos que entran a la base son más grandes. Las muertes son muy asimétricas: la mayoría de los sismos deja "
-          "pocas víctimas y unos cuantos dejan miles, por eso usamos medianas y pruebas basadas en rangos.",
+          f"Primer objetivo. En el mapa están los {C['registros']:,} epicentros: los del resto del mundo marcan los "
+          "bordes de las placas, y los de México y Oaxaca siguen la costa del Pacífico. La mediana de magnitud es "
+          f"{Dm(RM):.1f} en el resto del mundo, {Dm(MX):.1f} en México y {Dm(OA):.1f} en Oaxaca; o sea, los sismos "
+          "mexicanos que entran a la base son más grandes. Las muertes están muy desbalanceadas: la mayoría de los "
+          "sismos deja pocas víctimas y unos cuantos dejan miles. Por eso trabajamos con medianas y pruebas de rangos.",
           "Resultados")
 resultado(11, "Objetivo 2: en Oaxaca no se detecta la relación", "fig04_dispersion_magnitud.png",
           [(f"Mundo ρ = {sR.rho:.3f} · México ρ = {sM.rho:.3f} · ", {"bold": True}),
            (f"Oaxaca ρ = {sO.rho:.3f} ({fp(sO.p)}; n = {int(sO.n)})", {"bold": True, "color": NARANJA})],
-          f"Este es el resultado central. La correlación de Spearman entre magnitud y muertes es positiva y significativa en "
-          f"el resto del mundo, {sR.rho:.3f}, y en México, {sM.rho:.3f}; en los dos casos el valor p es menor que 0.001. "
-          f"En Oaxaca, en cambio, es de apenas {sO.rho:.3f}, con p igual a {sO.p:.2f}: no es significativa. Ojo: Oaxaca "
-          f"solo tiene {int(sO.n)} sismos con muertes, así que no podemos decir que la relación sea cero, sino que con estos "
-          "datos no se observa. Su sismo más mortal fue uno de magnitud 6.4 en 1980, no el de 8.2 de 2017.",
+          f"Este es el resultado principal. La correlación de Spearman entre magnitud y muertes es positiva y "
+          f"significativa en el resto del mundo, {sR.rho:.3f}, y en México, {sM.rho:.3f}; en ambos casos el valor p es "
+          f"menor que 0.001. En Oaxaca baja a {sO.rho:.3f}, con p igual a {sO.p:.2f}, y no es significativa. Cuidado: "
+          f"Oaxaca solo tiene {int(sO.n)} sismos con muertes, así que no podemos decir que la relación sea cero, solo "
+          "que con estos datos no se ve. Su sismo más mortal fue uno de magnitud 6.4 en 1980, no el de 8.2 de 2017.",
           "Resultados")
 resultado(12, "Objetivo 3: la profundidad no se asocia", "fig05_dispersion_profundidad.png",
           [("Ninguna significativa: ", {"bold": True, "color": AZUL}),
            (f"mundo ρ = {pR.rho:.3f} · México ρ = {pM.rho:.3f} · Oaxaca ρ = {pO.rho:.3f}", {})],
-          f"El tercer objetivo fue la profundidad. En ningún nivel encontramos una asociación significativa con las muertes: "
-          f"{pR.rho:.3f} en el resto del mundo, {pM.rho:.3f} en México y {pO.rho:.3f} en Oaxaca, todas con p mayor que 0.05. "
-          "La mayoría de los sismos mortales ocurre entre 10 y 60 kilómetros, así que la variable casi no cambia. Además, "
-          "la base no trae la distancia a las ciudades, que es lo que realmente se combina con la profundidad, y sus "
-          "profundidades pueden diferir de las del Servicio Sismológico Nacional.", "Resultados")
+          f"Tercer objetivo, la profundidad. No encontramos asociación significativa con las muertes en ningún nivel: "
+          f"{pR.rho:.3f} en el resto del mundo, {pM.rho:.3f} en México y {pO.rho:.3f} en Oaxaca, todas con p mayor que "
+          "0.05. La mayoría de los sismos mortales ocurre entre 10 y 60 kilómetros, así que la variable casi no cambia. "
+          "Además, la base no trae la distancia a las ciudades, que es con lo que se combina la profundidad, y sus "
+          "profundidades pueden no coincidir con las del Servicio Sismológico Nacional.", "Resultados")
 resultado(13, "Objetivo 4: las muertes suben por categoría", "fig07_medianas_categoria.png",
           [("Kruskal-Wallis: ", {"bold": True, "color": AZUL}),
            (f"mundo {fp(kR.p)} · México {fp(kM.p)} · Oaxaca sin n suficiente", {})],
-          f"El cuarto objetivo compara muertes por categoría de magnitud. Las medianas suben en los tres niveles: en el resto "
-          f"del mundo, de {M(RM, '< 6.0'):g} muertes en los sismos menores de 6 a {M(RM, '≥ 8.0'):g} en los de 8 o más. La "
-          f"prueba de Kruskal-Wallis es significativa en el resto del mundo y en México, con p igual a {kM.p:.3f}. Con la "
-          "prueba de Dunn vimos que en México solo difieren los sismos de 6 a 6.9 frente a los de 8 o más. En Oaxaca no "
-          "aplicamos la prueba porque solo una categoría tiene al menos cinco casos. Entre niveles no hubo diferencias "
+          f"Cuarto objetivo: muertes por categoría de magnitud. Las medianas suben en los tres niveles. En el resto del "
+          f"mundo van de {M(RM, '< 6.0'):g} muertes en los sismos menores de 6 a {M(RM, '≥ 8.0'):g} en los de 8 o más. "
+          f"Kruskal-Wallis sale significativa en el resto del mundo y en México, con p igual a {kM.p:.3f}. Con Dunn "
+          "vimos que en México solo hay diferencia entre los sismos de 6 a 6.9 y los de 8 o más. En Oaxaca no hicimos "
+          "la prueba porque solo una categoría tiene cinco casos o más. Entre niveles no hubo diferencias "
           "significativas.", "Resultados")
 
 # 14. Conclusiones -------------------------------------------------------------------------------------
@@ -305,11 +305,11 @@ for i, (a, b) in enumerate(concl):
     caja(sl, x, Cm(5.0), Cm(9.6), Cm(8.0), "", fill=GRIS)
     caja(sl, x + Cm(0.5), Cm(5.8), Cm(8.6), Cm(2.6), a, size=34, bold=True, color=[AZUL, NARANJA, VERDE][i])
     caja(sl, x + Cm(0.5), Cm(9.4), Cm(8.6), Cm(3.2), b, size=28)
-notas(sl, "En conclusión, respondemos la pregunta general con un sí, pero con matices. Hay una relación positiva y "
-          f"significativa entre magnitud y muertes en el resto del mundo y en México, más fuerte en México. En Oaxaca esa "
-          "relación no se observa, aunque con 14 casos no podemos afirmar que no exista. La profundidad no se asocia con "
-          "las muertes. Para los stakeholders el mensaje es claro: la magnitud sirve como punto de partida, pero no basta "
-          "para decidir dónde prevenir; hay que combinarla con la ubicación, el suelo y la calidad de las construcciones.")
+notas(sl, "Para cerrar, la respuesta a la pregunta general es sí, pero con matices. Hay una relación positiva y "
+          "significativa entre magnitud y muertes en el resto del mundo y en México, y es más fuerte en México. En "
+          "Oaxaca no la vemos, aunque con 14 casos no podemos afirmar que no exista. La profundidad no se asoció con "
+          "las muertes. Lo que les decimos a los stakeholders es que la magnitud sirve para empezar, pero no basta para "
+          "decidir dónde prevenir: hay que sumarle la ubicación, el suelo y la calidad de las construcciones.")
 
 # 15. Limitaciones ---------------------------------------------------------------------------------------
 sl = base("Limitaciones y siguiente paso", 15, "Conclusiones")
@@ -321,10 +321,10 @@ caja(sl, Cm(17.3), Cm(4.6), Cm(14.8), Cm(10.5),
      [[("Siguiente paso", {"bold": True, "color": VERDE, "size": 32})], [("Ficha para Protección Civil", {})],
       [("Agregar censo y exposición", {})], [("Catálogo completo del SSN", {})]],
      size=28, fill=GRIS)
-notas(sl, "Nuestro estudio tiene limitaciones que hay que decir. La base solo incluye sismos significativos, así que deja "
-          "fuera los que no causaron daños. El 61 por ciento de los registros no reporta muertes. Oaxaca tiene solo 14 "
-          "casos con muertes, lo que limita las pruebas. Y no tenemos variables de vulnerabilidad como tipo de vivienda o "
-          "población cercana. Como siguiente paso proponemos entregar una ficha a Protección Civil, agregar datos del "
+notas(sl, "El estudio tiene limitaciones. La base solo incluye sismos significativos, así que deja fuera los que no "
+          "hicieron daño. El 61 por ciento de los registros no reporta muertes. Oaxaca tiene solo 14 casos con "
+          "muertes, y con eso las pruebas pierden fuerza. Tampoco tenemos variables de vulnerabilidad, como tipo de "
+          "vivienda o población cercana. Lo que sigue sería entregar una ficha a Protección Civil, agregar datos del "
           "censo y de exposición por municipio, y usar el catálogo completo del Servicio Sismológico Nacional.")
 
 # 16. Referencias ---------------------------------------------------------------------------------------
@@ -350,10 +350,10 @@ for i, ref in enumerate(REFS):
             continue
         r = p.add_run(); r.text = trozo; r.font.size = Pt(13); r.font.name = FUENTE; r.font.color.rgb = TINTA
         r.font.italic = (k % 2 == 1)
-notas(sl, "Estas son las referencias que citamos en la presentación, en formato APA 7. La lista completa, con los "
-          "estudios de la revisión de literatura, está en el documento escrito. Todas las fuentes se verificaron una por "
-          "una abriendo su DOI o su página. Con esto terminamos; muchas gracias por su atención. Quedamos atentos a sus "
-          "preguntas, y cualquiera de nosotros puede responder sobre la parte que presentó o sobre el análisis en general.")
+notas(sl, "Estas son las referencias que usamos en la presentación, en formato APA 7. En el documento escrito está la "
+          "lista completa, con los estudios de la revisión de literatura. Cada fuente se verificó abriendo su DOI o su "
+          "página. Es todo de nuestra parte, gracias por su atención. Si tienen preguntas, cualquiera de nosotros puede "
+          "contestar sobre su parte o sobre el análisis en general.")
 
 prs.save(SALIDA)
 print("Escrito:", SALIDA, "diapositivas:", len(prs.slides))
