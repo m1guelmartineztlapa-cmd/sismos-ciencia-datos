@@ -260,7 +260,7 @@ H1("Resumen")
 RESUMEN = (
     "La magnitud suele tomarse como el dato que resume el peligro de un sismo, pero cuántas personas mueren depende "
     "también de la exposición y la vulnerabilidad. El objetivo es analizar la relación entre la magnitud y las muertes "
-    "de los sismos significativos en el mundo, México y Oaxaca entre 1900 y 2021. Se trabajó con la metodología de "
+    "de los sismos significativos en el mundo, México y Oaxaca entre 1900 y 2021. Se trabaja con la metodología de "
     f"ciencia de datos de IBM y {n(C['registros'])} registros de la NOAA, usando Spearman, Kruskal-Wallis y Dunn. Hay "
     f"asociación positiva y significativa en el resto del mundo (ρ = {r3(sR.rho)}) y en México (ρ = {r3(sM.rho)}). En "
     f"Oaxaca no aparece (ρ = {r3(sO.rho)}; {fp(sO.p)}; n = {int(sO.n)}). La profundidad no se relaciona con las "
@@ -349,9 +349,9 @@ P("Por eso nuestro objetivo general es analizar la relación entre la magnitud d
 
 # =================================================================== MATERIALES Y MÉTODOS
 H1("Materiales y métodos")
-P("El enfoque es cuantitativo y el alcance, descriptivo y correlacional. El diseño es no experimental, retrospectivo "
-  "y transversal: trabajamos con sismos que ya pasaron y no intentamos probar causas. Cada sismo significativo es "
-  "una unidad de análisis, y la población son todos los registrados en la base de la NOAA entre 1900 y 2021.")
+P("El enfoque fue cuantitativo y el alcance, descriptivo y correlacional. El diseño fue no experimental, retrospectivo "
+  "y transversal: trabajamos con sismos que ya habían ocurrido y no intentamos probar causas. Cada sismo significativo fue "
+  "una unidad de análisis, y la población, todos los registrados en la base de la NOAA entre 1900 y 2021.")
 P("Seguimos la metodología fundamental de ciencia de datos de IBM (Rollins, 2015). Tiene diez etapas, de definir el "
   "problema a usar y mejorar la solución (Figura 1), y no es lineal: lo que uno encuentra en una etapa lo puede "
   "mandar de regreso a otra. A nosotros nos pasó con la preparación de los datos. Un detalle de nombres: en la "
@@ -371,9 +371,9 @@ ETAPAS = [
     ("Etapa 2. Enfoque analítico",
      "El problema se pasa al lenguaje de la estadística o del aprendizaje automático, y se escogen las técnicas que "
      "sirven para lo que se busca.",
-     "No queríamos predecir nada, sino ver si dos cosas van juntas y comparar grupos. Por eso el enfoque es "
-     "descriptivo y correlacional, con pruebas no paramétricas. Spearman nos dice qué tan fuerte es la relación y "
-     "hacia dónde va. Kruskal-Wallis (Kruskal y Wallis, 1952), seguida de las comparaciones de Dunn (1964), compara "
+     "No queríamos predecir nada, sino ver si dos cosas van juntas y comparar grupos. Por eso el enfoque fue "
+     "descriptivo y correlacional, con pruebas no paramétricas. Spearman nos sirvió para medir qué tan fuerte era la relación y "
+     "hacia dónde iba. Kruskal-Wallis (Kruskal y Wallis, 1952), seguida de las comparaciones de Dunn (1964), comparó "
      "las muertes entre categorías de magnitud. ¿Por qué no un modelo predictivo? Porque no está en el objetivo y "
      "porque a la base le faltan variables de exposición y de vulnerabilidad."),
     ("Etapa 3. Requisitos de datos",
@@ -431,7 +431,7 @@ for titulo_et, que, hicimos in ETAPAS:
 H2("Etapa 7. Modelado")
 P("Se aplican las técnicas elegidas en el enfoque analítico para obtener modelos, descriptivos o predictivos, que "
   "contesten la pregunta.")
-P("Nuestro «modelo» no es uno solo, sino un grupo de pruebas no paramétricas. Las elegimos por la forma de las "
+P("Nuestro «modelo» no fue uno solo, sino un grupo de pruebas no paramétricas. Las elegimos por la forma de las "
   "muertes: hay muchísimos sismos con pocas víctimas y unos cuantos con decenas de miles, una distribución que no se "
   "parece en nada a la normal. Para el objetivo 1 sacamos por nivel n, media, mediana, desviación estándar, "
   "cuartiles, mínimo y máximo, y armamos histogramas y un mapa de epicentros. Para los objetivos 2 y 3 nos quedamos "
@@ -440,7 +440,7 @@ P("Nuestro «modelo» no es uno solo, sino un grupo de pruebas no paramétricas.
   "objetivo 4 calculamos la mediana de muertes por nivel y por categoría de magnitud (menos de 6.0, de 6.0 a 6.9, "
   "de 7.0 a 7.9 y de 8.0 o más) y corrimos Kruskal-Wallis. Si salía significativa, seguía Dunn con corrección de "
   "Bonferroni. El tamaño del efecto lo medimos con ε² = H/(n − 1).")
-P("Los tres niveles son el resto del mundo, México completo (Oaxaca incluido) y Oaxaca. Cuando los comparamos entre "
+P("Los tres niveles fueron el resto del mundo, México completo (Oaxaca incluido) y Oaxaca. Cuando los comparamos entre "
   "sí usamos grupos excluyentes, o sea, México sin Oaxaca. Trabajamos en Python con pandas, SciPy, scikit-posthocs y "
   "Matplotlib, con α = 0.05.")
 
