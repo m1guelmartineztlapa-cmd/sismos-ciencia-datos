@@ -21,7 +21,7 @@ Se describe cada nivel geográfico, se mide la correlación de Spearman de la ma
 | `analisis/tablas/` | Tablas de resultados en CSV y `cifras_clave.json` con las cifras que usan el documento y las diapositivas. |
 | `analisis/fuentes_verificadas.md` | Registro de las fuentes citadas y de cómo se comprobó cada una. |
 | `analisis/scripts/` | Scripts que generan y verifican el documento (`.docx`) y las diapositivas (`.pptx`) a partir de las tablas. |
-| `entregables/` | Documento final (`.docx` y `.pdf`), diapositivas y figuras (PNG a 300 dpi y SVG). |
+| `entregables/` | Documento final entregado (`.pdf`, versión editada por el equipo el 7 de diciembre de 2026), diapositivas y figuras (PNG a 300 dpi y SVG). |
 
 ## Cómo reproducir
 
